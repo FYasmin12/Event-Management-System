@@ -1,0 +1,17 @@
+import express from "express";
+import { allOrders, assignDelivery, createOrder, getOrderMessages, myOrder, myOrders, postOrderMessage, resolveOrderIssue, setOrderStatus, cancelMine } from "../controllers/orderController.js";
+import { requireAuth } from "../../../middlewares/authMiddleware.js";
+import { requireRole } from "../../../middlewares/roleMiddleware.js";
+const router = express.Router();
+router.use(requireAuth);
+router.post("/", requireRole("customer"), createOrder);
+router.get("/my", myOrders);
+router.get("/admin/all", requireRole("admin"), allOrders);
+router.get("/admin/:id/messages", requireRole("admin"), getOrderMessages);
+router.post("/admin/:id/messages", requireRole("admin"), postOrderMessage);
+router.delete("/admin/:id/issue", requireRole("admin"), resolveOrderIssue);
+router.post("/admin/:id/assign-delivery", requireRole("admin"), assignDelivery);
+router.patch("/admin/:id/status", requireRole("admin"), setOrderStatus);
+router.get("/:id", myOrder);
+router.post("/:id/cancel", cancelMine);
+export default router;
