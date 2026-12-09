@@ -102,20 +102,20 @@ export async function registerUser({ name, email, password }) {
   return { requiresVerification: true, email: user.email, ...(sandboxLink ? { sandboxLink } : {}) };
 }
 
-export async function registerAdminUser({ name, email, password, inviteCode }) {
+export async function registerAdminUser({ name, email, password }) {
   if (!process.env.JWT_SECRET?.trim()) throw fail("Authentication is not configured. Add JWT_SECRET to the backend environment.", 503);
-  const configuredInvite = process.env.ADMIN_SIGNUP_KEY?.trim();
-  if (!configuredInvite) throw fail("Admin sign-up is not enabled yet. Configure ADMIN_SIGNUP_KEY on the backend.", 503);
-  if (typeof inviteCode !== "string" || !crypto.timingSafeEqual(
-    crypto.createHash("sha256").update(inviteCode).digest(),
-    crypto.createHash("sha256").update(configuredInvite).digest()
-  )) throw fail("That admin invite code is not valid.", 401);
   if (typeof name !== "string" || typeof email !== "string" || typeof password !== "string" || !name.trim() || !email.trim() || !password) {
     throw fail("Name, email, and password are required.", 400);
   }
   if (name.trim().length < 2 || name.trim().length > 80) throw fail("Name must be between 2 and 80 characters.", 400);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) throw fail("Enter a valid email address.", 400);
   if (password.length < 12) throw fail("Admin passwords must be at least 12 characters.", 400);
+
+  // Public registration is only for the first admin setup. Once an admin exists,
+  // new admin accounts must be created from the authenticated studio dashboard.
+  if (await User.exists({ role: "admin" })) {
+    throw fail("An administrator already exists. Sign in to the studio and use Add administrator to create another account.", 403);
+  }
 
   const cleanEmail = email.trim().toLowerCase();
   if (await User.exists({ email: cleanEmail })) throw fail("An account with this email already exists.", 409);

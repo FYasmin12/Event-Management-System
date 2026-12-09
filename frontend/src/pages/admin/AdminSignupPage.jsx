@@ -13,19 +13,18 @@ export default function AdminSignupPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
-  const [inviteCode, setInviteCode] = useState('')
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     if (!loadAuthSession()?.token) {
-      setAccess('invite')
+      setAccess('bootstrap')
       return
     }
     apiRequest('/auth/me')
-      .then((result) => setAccess(result.user?.role === 'admin' ? 'admin' : 'invite'))
-      .catch(() => setAccess('invite'))
+      .then((result) => setAccess(result.user?.role === 'admin' ? 'admin' : 'bootstrap'))
+      .catch(() => setAccess('bootstrap'))
   }, [])
 
   async function submit(event) {
@@ -51,7 +50,7 @@ export default function AdminSignupPage() {
       } else {
         const result = await apiRequest('/auth/admin-signup', {
           method: 'POST',
-          body: JSON.stringify({ name, email, password, inviteCode }),
+          body: JSON.stringify({ name, email, password }),
         })
         saveAuthSession(result)
         navigate('/admin', { replace: true })
@@ -68,11 +67,10 @@ export default function AdminSignupPage() {
     <span className="admin-overline">ADORN EVENTS · ADMIN ACCESS</span>
     <h1 id="admin-signup-title">Create an admin account.</h1>
     {access === 'checking' ? <p>Checking your admin access…</p> : <>
-      <p>{access === 'admin' ? 'Create an administrator account for a teammate.' : 'Have an admin invite code? Use it to create your account.'}</p>
+      <p>{access === 'admin' ? 'Create an administrator account for a teammate.' : 'Create the first administrator account for this site. Once it exists, sign in as an administrator to add more accounts.'}</p>
       <form className="admin-signup-form" onSubmit={submit}>
         <label>Full name<input autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} required maxLength={80}/></label>
         <label>Email address<input type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required/></label>
-        {access !== 'admin' && <label>Admin invite code<input type="password" autoComplete="off" value={inviteCode} onChange={(event) => setInviteCode(event.target.value)} required/></label>}
         <label>Password<input type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} required minLength={12}/></label>
         <label>Confirm password<input type="password" autoComplete="new-password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required minLength={12}/></label>
         {error && <p className="admin-error" role="alert">{error}</p>}
