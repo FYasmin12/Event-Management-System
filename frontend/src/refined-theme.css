@@ -1,18 +1,18 @@
 :root {
-  --ink: #332b29;
-  --plum: #513a40;
-  --berry: #985463;
-  --pink: #f1dce0;
-  --coral: #c98691;
-  --gold: #ad7955;
-  --butter: #f7ede7;
-  --mint: #e9efea;
-  --sky: #f3e9eb;
-  --lilac: #e6d3d8;
-  --cream: #fcf8f4;
+  --ink: #34282a;
+  --plum: #542b35;
+  --berry: #8d4657;
+  --pink: #f2dfe1;
+  --coral: #c98e97;
+  --gold: #a47b50;
+  --butter: #f4eadf;
+  --mint: #f7efe9;
+  --sky: #f8efed;
+  --lilac: #f2dfe1;
+  --cream: #fbf7f1;
   --paper: #fffdfa;
-  --muted: #766b68;
-  --line: #e8dcd7;
+  --muted: #766769;
+  --line: #e8dcd6;
   --serif: Georgia, 'Times New Roman', serif;
   --sans: 'Segoe UI', Arial, sans-serif;
 }
@@ -245,6 +245,274 @@ body { background:#fcf8f4;color:var(--ink);font-family:var(--sans); }
   .kindwords-form-modal .kindwords-form { grid-template-columns:1fr; }
   .kindwords-form-modal .kindwords-channel,.kindwords-form-modal .review-wide,.kindwords-form-modal .kindwords-form>button { grid-column:auto; }
   .kindwords-form-modal .kindwords-channel { flex-direction:column;gap:12px; }
+}
+
+/* Palette and gallery correction: keep the editorial layout within its tracks. */
+.adorn-site .about-page-intro,
+.adorn-site .contact-intro,
+.adorn-site .services-page-head,
+.adorn-site .vendors-page-head,
+.adorn-site .gallery-page-intro {
+  background: #f5e9e5 !important;
+  background-color: #f5e9e5 !important;
+}
+.adorn-site .about-page-intro h1 em,
+.adorn-site .contact-intro h1 em,
+.adorn-site .services-page-head h1 em,
+.adorn-site .vendors-page-head h1 em,
+.adorn-site .gallery-page-intro h1 em { color: #985463 !important; }
+.adorn-site .home-gallery-section { background:#f5eee5 !important; }
+.adorn-site .home-gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-rows:clamp(170px,18vw,255px) clamp(170px,18vw,255px);
+  gap:13px;
+  align-items:stretch;
+  grid-auto-flow:row;
+}
+.adorn-site .home-gallery-photo {
+  position:relative;
+  display:block;
+  width:100%;
+  height:auto !important;
+  min-width:0;
+  min-height:0;
+  margin:0 !important;
+  overflow:hidden;
+  border:5px solid #fffdfa;
+  background:#eadbd7;
+  box-shadow:0 14px 34px #542b3517;
+}
+.adorn-site .home-gallery-photo-1 { grid-column:1;grid-row:1 / 3; }
+.adorn-site .home-gallery-photo-2 { grid-column:2 / 4;grid-row:1; }
+.adorn-site .home-gallery-photo-3 { grid-column:4;grid-row:1; }
+.adorn-site .home-gallery-photo-4 { grid-column:2;grid-row:2; }
+.adorn-site .home-gallery-photo-5 { grid-column:3 / 5;grid-row:2; }
+.adorn-site .home-gallery-photo img {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:0;
+  object-fit:cover;
+}
+.adorn-site .gallery-page-grid {
+  grid-auto-rows:clamp(210px,23vw,330px);
+  align-items:stretch;
+}
+.adorn-site .gallery-page-photo,
+.adorn-site .gallery-page-photo:nth-child(3n+2),
+.adorn-site .gallery-page-photo:nth-child(5n+1) {
+  min-height:0;
+  height:100%;
+  grid-row:span 1;
+  background:#eadbd7;
+}
+.adorn-site .gallery-page-photo img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  min-height:0;
+  object-fit:cover;
+}
+.adorn-site .welcome-photo-stack img { border:5px solid #fffdfa !important; }
+@media(max-width:760px) {
+  .adorn-site .home-gallery-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:repeat(3,170px);
+    gap:9px;
+  }
+  .adorn-site .home-gallery-photo-1 { grid-column:1;grid-row:1 / 3; }
+  .adorn-site .home-gallery-photo-2 { grid-column:2;grid-row:1; }
+  .adorn-site .home-gallery-photo-3 { grid-column:2;grid-row:2; }
+  .adorn-site .home-gallery-photo-4 { grid-column:1;grid-row:3; }
+  .adorn-site .home-gallery-photo-5 { grid-column:2;grid-row:3; }
+  .adorn-site .home-gallery-photo:last-child { display:block; }
+  .adorn-site .gallery-page-grid { grid-auto-rows:230px; }
+}
+
+/* A more spacious, regal home treatment. */
+.adorn-navbar { width:min(1780px,calc(100% - 96px));gap:38px; }
+.adorn-nav-left { justify-content:flex-start; }
+.adorn-nav-right { justify-content:flex-end; }
+.adorn-nav-left,.adorn-nav-right { gap:clamp(28px,3.5vw,58px); }
+.home-header .adorn-wordmark .crown-mark { stroke:#e5c991; }
+.home-header .adorn-wordmark small { color:#ead8b5; }
+.home-header .booking-nav-link { border-color:#e5c991;color:#fffdfa; }
+.adorn-hero-gallery { padding-top:100px; }
+.hero-photo-rail { max-width:1450px;gap:19px; }
+.hero-photo-rail::before { inset:10% 3%;background:#e4aab64f;filter:blur(60px); }
+.hero-photo-card,.hero-photo-card:nth-child(even) { height:min(66svh,760px);border:1px solid #fff9;border-radius:8px!important;box-shadow:0 23px 56px #20141848,0 0 28px #f2d9bc4a; }
+.hero-photo-card img { border-radius:8px!important; }
+.welcome-section { align-items:center;gap:11%;padding-block:96px;background:#fffdfa; }
+.welcome-photo-stack { position:relative;width:100%;min-height:440px; }
+.welcome-photo-stack img { display:block;object-fit:cover;border:1px solid #d9c5a3;box-shadow:0 23px 50px #49353a25; }
+.welcome-photo-main { position:absolute;z-index:1;top:0;left:0;width:78%;height:365px; }
+.welcome-photo-detail { position:absolute;z-index:2;right:0;bottom:0;width:53%;height:275px;border:5px solid #fffdfa!important; }
+.welcome-copy h2 { max-width:560px;color:#382f2d;font-size:clamp(42px,5vw,62px); }
+.welcome-copy .eyebrow,.home-gallery-heading .eyebrow { color:#9b7046; }
+.home-gallery-section { padding:88px max(7.3vw,calc((100vw - 1340px)/2)) 96px;background:#f5eee5; }
+.home-gallery-heading { display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px; }
+.home-gallery-heading h2 { margin:12px 0 0;font-family:var(--serif);font-size:clamp(38px,4.8vw,58px);font-weight:400;letter-spacing:-.04em; }
+.home-gallery-heading h2 em { color:#985463; }
+.home-gallery-grid { display:grid;grid-template-columns:1.12fr .88fr 1fr 1fr 1.12fr;gap:12px;align-items:stretch; }
+.home-gallery-photo { display:block;height:clamp(210px,25vw,340px);overflow:hidden;border:1px solid #d9c5a3;box-shadow:0 12px 30px #49353a12; }
+.home-gallery-photo:nth-child(even) { margin-top:24px; }
+.home-gallery-photo img { display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s ease; }
+.home-gallery-photo:hover img { transform:scale(1.045); }
+.kindwords-card { min-height:208px;padding:22px 32px; }
+.kindwords-quote { display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:4;font-size:18px;line-height:1.42; }
+.kindwords-carousel .swiper-slide-active .kindwords-card { box-shadow:0 0 0 1px #fff,0 20px 48px #98546320,0 0 25px #d9c5a326; }
+.kindwords-stars { color:#a87d45; }
+.kindwords-read { color:#8a5b46; }
+@media(max-width:760px) {
+  .adorn-navbar { width:100%;gap:0; }
+  .adorn-nav-left,.adorn-nav-right { gap:clamp(20px,7vw,38px); }
+  .welcome-section { gap:35px;padding-block:60px; }
+  .welcome-photo-stack { min-height:340px; }
+  .welcome-photo-main { width:82%;height:270px; }
+  .welcome-photo-detail { width:56%;height:190px; }
+  .home-gallery-section { padding:62px 20px 70px; }
+  .home-gallery-heading { align-items:flex-start;flex-direction:column; }
+  .home-gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:9px; }
+  .home-gallery-photo { height:220px; }
+  .home-gallery-photo:last-child { display:none; }
+  .home-gallery-photo:nth-child(even) { margin-top:14px; }
+  .kindwords-card { min-height:198px;padding:20px; }
+}
+
+/* Final palette pass: maroon, cream and soft blush throughout the public site. */
+:root {
+  --ink:#34282a;--plum:#542b35;--berry:#8d4657;--pink:#f2dfe1;--coral:#c98e97;
+  --gold:#a47b50;--butter:#f4eadf;--mint:#f7efe9;--sky:#f8efed;--lilac:#f2dfe1;
+  --cream:#fbf7f1;--paper:#fffdfa;--muted:#766769;--line:#e8dcd6;
+}
+.adorn-site,.adorn-site main { background:#fbf7f1;color:#34282a; }
+.adorn-header,.services-mega { border-color:#e8dcd6;background:#fffdfa; }
+.mega-grid>a:hover { background:#f8efed; }
+.mega-icon { background:#f2dfe1;color:#7e3e4d; }
+.mega-all { background:#542b35;color:#fffdfa; }
+.services-home-section,.kindwords-section { background:#f8efed; }
+.home-service-grid,.home-service-card,.service-directory-grid,.service-directory-card { border-color:#e8dcd6; }
+.home-service-card { background:#f8efed; }
+.home-service-card:hover { background:#f2dfe1; }
+.home-service-icon { border-color:#e8d4d2;background:#fffdfa;color:#8d4657; }
+.home-service-number,.home-service-card small { color:#81545a; }
+.welcome-section,.services-directory,.about-feature,.vendor-directory,.contact-wrap,.gallery-page-grid,.service-detail-more { background:#fffdfa; }
+.services-page-head,.vendors-page-head,.about-page-intro,.contact-intro,.gallery-page-intro { background:#f4e7e5; }
+.about-values,.about-last-call,.service-detail-includes { background:#f8efed;color:#34282a; }
+.about-values article { border-color:#dec9c5; }
+.about-values article b,.about-values h3 { color:#542b35; }
+.about-values p { color:#766769; }
+.services-bottom-banner { background:#f2dfe1;color:#34282a; }
+.services-bottom-banner .eyebrow,.services-bottom-banner h2 em { color:#8d4657; }
+.contact-ribbon,.adorn-footer { background:#542b35;color:#fffdfa; }
+.contact-ribbon .eyebrow,.contact-ribbon h2 em,.footer-column>span,.footer-column a:hover,.footer-bottom a { color:#f2dfe1; }
+.service-detail-includes h2,.service-detail-story h2 em,.service-detail-more .eyebrow { color:#542b35; }
+.vendor-filter button { border-color:#e3d1cc;background:#fffdfa;color:#654950; }
+.vendor-filter button.active,.vendor-filter button:hover { border-color:#542b35;background:#542b35;color:#fffdfa; }
+.vendor-filter button.active>span,.vendor-filter button:hover>span { color:#f2dfe1; }
+.vendor-empty,.partner-card { border-color:#e8dcd6;background:#fffdfa; }
+.partner-image,.partner-color-1,.partner-color-2,.partner-color-3,.partner-color-4,.partner-color-5 { background:#f4e7e5; }
+.form-heading,.form-vendor-summary { border-color:#e8dcd6; }
+.form-field>span,.contact-note h2 em { color:#81545a; }
+.booking-form { border-color:#e8dcd6;background:#fffdfa;box-shadow:0 18px 48px #542b350d; }
+.booking-form input,.booking-form select,.booking-form textarea { border-color:#e2d4ce;background:#fffdfa;color:#34282a; }
+.form-status { background:#f8efed;color:#654950; }
+.form-status.success { background:#edf1e9;color:#415c46; }
+.booking-form .pill-dark,.booking-form .button-dark { background:#542b35;color:#fffdfa; }
+.page-scroll-progress { background:linear-gradient(90deg,#542b35,#8d4657,#c98e97); }
+.about-copy h2 em,.welcome-copy h2 em,.home-heading-row h2 em,.kindwords-heading h2 em { color:#8d4657; }
+.underlined-link,.service-explore { border-color:#b58b78;color:#8d4657; }
+.welcome-photo-stack img { border:6px solid #fffdfa!important;border-radius:3px!important;box-shadow:0 22px 48px #542b3526; }
+.welcome-photo-detail { border-width:6px!important; }
+.home-gallery-section { background:#f4eadf; }
+.home-gallery-heading .eyebrow { color:#a47b50; }
+.home-gallery-grid { grid-template-columns:1.15fr 1fr 1fr 1.15fr;grid-template-rows:clamp(170px,18vw,255px) clamp(170px,18vw,255px);gap:13px; }
+.home-gallery-photo { height:100%;margin:0!important;border:5px solid #fffdfa; border-radius:3px!important;box-shadow:0 15px 34px #542b3517; }
+.home-gallery-photo-1 { grid-column:1;grid-row:1/3; }
+.home-gallery-photo-2 { grid-column:2/4;grid-row:1; }
+.home-gallery-photo-3 { grid-column:4;grid-row:1; }
+.home-gallery-photo-4 { grid-column:2;grid-row:2; }
+.home-gallery-photo-5 { grid-column:3/5;grid-row:2; }
+.home-gallery-photo img { border-radius:1px!important; }
+.gallery-page-intro { border-bottom:1px solid #e8dcd6; }
+.gallery-page-grid { gap:12px;padding-top:24px; }
+.gallery-page-photo { min-height:330px;border:5px solid #fffdfa;border-radius:3px!important;box-shadow:0 13px 34px #542b3514; }
+.gallery-page-photo:nth-child(3n+2) { min-height:390px; }
+.gallery-page-photo:nth-child(5n+1) { min-height:660px; }
+.gallery-page-photo img { border-radius:1px!important; }
+.kindwords-card { background:#fffdfa;border-color:#e8dcd6;box-shadow:0 18px 40px #542b3510; }
+.kindwords-carousel .swiper-slide-active .kindwords-card { border-color:#c98e97;box-shadow:0 0 0 1px #fffdfa,0 22px 50px #542b3521,0 0 25px #c98e9725; }
+.kindwords-stars { color:#a47b50; }
+.kindwords-review-modal { border-color:#e8dcd6;background:#fffdfa; }
+.kindwords-form-modal .kindwords-form>label input,.kindwords-form-modal .kindwords-form>label select,.kindwords-form-modal .kindwords-form>label textarea { border-color:#e2d4ce;background:#fffdfa; }
+.kindwords-notice { background:#f2dfe1;color:#542b35; }
+.admin-shell { background:#fbf7f1;color:#34282a; }
+.admin-rail { background:#542b35; }
+.admin-tab.selected,.admin-tab:hover { background:#8d4657;color:#fffdfa; }
+.admin-tab b { background:#c98e97; }
+.admin-topbar,.admin-notice,.admin-secondary,.editor-card,.service-editor,.booking-table-wrap,.vendor-admin-card { border-color:#e8dcd6; }
+.admin-notice { background:#f2dfe1;color:#542b35; }
+.admin-login-screen { background:radial-gradient(circle at 20% 20%,#efd5d4,#fbf7f1 50%,#e6c3c3 100%); }
+.admin-login-card,.editor-card,.service-editor { background:#fffdfa; }
+.admin-shell .admin-overline,.admin-shell .admin-field span { color:#81545a; }
+.admin-shell .adorn-button { background:#542b35;color:#fffdfa; }
+@media(max-width:760px) {
+  .home-gallery-grid { grid-template-columns:1fr 1fr;grid-template-rows:170px 170px 170px;gap:9px; }
+  .home-gallery-photo-1 { grid-column:1;grid-row:1/3; }
+  .home-gallery-photo-2 { grid-column:2;grid-row:1; }
+  .home-gallery-photo-3 { grid-column:2;grid-row:2; }
+  .home-gallery-photo-4 { grid-column:1;grid-row:3; }
+  .home-gallery-photo-5 { grid-column:2;grid-row:3; }
+  .home-gallery-photo:last-child { display:block; }
+  .gallery-page-grid { gap:7px;padding-top:14px; }
+  .gallery-page-photo,.gallery-page-photo:nth-child(3n+2) { min-height:240px; }
+  .gallery-page-photo:nth-child(5n+1) { min-height:290px; }
+}
+
+/* Keep every navbar destination equally distributed around the centered logo. */
+.adorn-navbar { width:min(1720px,calc(100% - 80px));grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:30px; }
+.adorn-nav-left,.adorn-nav-right { width:100%;justify-content:space-evenly;gap:0; }
+.home-nav-link { display:inline-flex;align-items:center;gap:6px; }
+.home-nav-link svg { width:15px;height:15px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7; }
+.home-nav-link span { display:inline; }
+.home-header .home-nav-link svg { stroke:#e5c991; }
+.adorn-nav>a.active::after,.home-header .adorn-nav>a.active::after { transform:scaleX(1);background:#e5c991; }
+.services-mega { min-width:660px; }
+.mega-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.vendor-filter { justify-content:center;gap:9px; }
+.vendor-filter button { display:inline-flex;align-items:center;gap:7px; }
+.vendor-filter button>span { color:#985463;font-size:15px; }
+.vendor-filter button>b { color:inherit;font-size:9px;opacity:.65; }
+@media(max-width:760px) {
+  .adorn-navbar { width:100%;grid-template-columns:1fr;gap:0; }
+  .adorn-nav-left,.adorn-nav-right { width:100%;justify-content:space-evenly;gap:0; }
+  .home-nav-link { gap:4px; }
+  .home-nav-link svg { width:13px;height:13px; }
+  .services-mega { min-width:0; }
+  .vendor-filter { justify-content:flex-start; }
+}
+
+/* Last cascade: balanced page links around the brand mark. */
+.adorn-navbar { width:min(1720px,calc(100% - 80px));grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:30px; }
+.adorn-nav-left,.adorn-nav-right { width:100%;justify-content:space-evenly;gap:0; }
+.home-nav-link { display:inline-flex;align-items:center;gap:6px; }
+.home-nav-link svg { width:15px;height:15px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7; }
+.home-header .home-nav-link svg { stroke:#e5c991; }
+.adorn-nav>a.active::after,.home-header .adorn-nav>a.active::after { transform:scaleX(1);background:#e5c991; }
+.vendor-filter { justify-content:center;gap:9px; }
+.vendor-filter button { display:inline-flex;align-items:center;gap:7px; }
+.vendor-filter button>span { color:#985463;font-size:15px; }
+.vendor-filter button>b { color:inherit;font-size:9px;opacity:.65; }
+@media(max-width:760px) {
+  .adorn-navbar { width:100%;grid-template-columns:1fr;gap:0; }
+  .adorn-nav-left,.adorn-nav-right { width:100%;justify-content:space-evenly;gap:0; }
+  .home-nav-link { gap:4px; }
+  .home-nav-link svg { width:13px;height:13px; }
+  .vendor-filter { justify-content:flex-start; }
 }
 
 /* Individual service stories and the full-width Kind Words feature. */
@@ -617,3 +885,625 @@ body { background:#fcf8f4;color:var(--ink);font-family:var(--sans); }
   .hero-photo-rail { grid-template-columns:repeat(5,minmax(190px,1fr));gap:9px; }
   .hero-photo-card,.hero-photo-card:nth-child(even) { height:68svh; }
 }
+
+/* Final homepage refinements */
+.adorn-navbar { width:min(1780px,calc(100% - 96px));gap:38px; }
+.adorn-nav-left { justify-content:flex-start; }
+.adorn-nav-right { justify-content:flex-end; }
+.adorn-nav-left,.adorn-nav-right { gap:clamp(28px,3.5vw,58px); }
+.home-header .adorn-wordmark .crown-mark { stroke:#e5c991; }
+.home-header .adorn-wordmark small { color:#ead8b5; }
+.home-header .booking-nav-link { border-color:#e5c991;color:#fffdfa; }
+.hero-photo-rail { max-width:1450px;gap:19px; }
+.hero-photo-rail::before { inset:10% 3%;background:#e4aab64f;filter:blur(60px); }
+.hero-photo-card,.hero-photo-card:nth-child(even) { height:min(66svh,760px);border:1px solid #fff9;border-radius:8px!important;box-shadow:0 23px 56px #20141848,0 0 28px #f2d9bc4a; }
+.hero-photo-card img { border-radius:8px!important; }
+.welcome-photo-stack { position:relative;width:100%;min-height:440px; }
+.welcome-photo-stack img { display:block;object-fit:cover;border:1px solid #d9c5a3;box-shadow:0 23px 50px #49353a25; }
+.welcome-photo-main { position:absolute;z-index:1;top:0;left:0;width:78%;height:365px; }
+.welcome-photo-detail { position:absolute;z-index:2;right:0;bottom:0;width:53%;height:275px;border:5px solid #fffdfa!important; }
+.home-gallery-section { padding:88px max(7.3vw,calc((100vw - 1340px)/2)) 96px;background:#f5eee5; }
+.home-gallery-heading { display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px; }
+.home-gallery-heading h2 { margin:12px 0 0;font-family:var(--serif);font-size:clamp(38px,4.8vw,58px);font-weight:400;letter-spacing:-.04em; }
+.home-gallery-heading h2 em { color:#985463; }
+.home-gallery-grid { display:grid;grid-template-columns:1.12fr .88fr 1fr 1fr 1.12fr;gap:12px;align-items:stretch; }
+.home-gallery-photo { display:block;height:clamp(210px,25vw,340px);overflow:hidden;border:1px solid #d9c5a3;box-shadow:0 12px 30px #49353a12; }
+.home-gallery-photo:nth-child(even) { margin-top:24px; }
+.home-gallery-photo img { display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s ease; }
+.home-gallery-photo:hover img { transform:scale(1.045); }
+.kindwords-card { min-height:208px;padding:22px 32px; }
+.kindwords-quote { display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:4;font-size:18px;line-height:1.42; }
+.kindwords-carousel .swiper-slide-active .kindwords-card { box-shadow:0 0 0 1px #fff,0 20px 48px #98546320,0 0 25px #d9c5a326; }
+.kindwords-stars { color:#a87d45; }
+.kindwords-read { color:#8a5b46; }
+@media(max-width:760px) {
+  .adorn-navbar { width:100%;gap:0; }
+  .adorn-nav-left,.adorn-nav-right { gap:clamp(20px,7vw,38px); }
+  .welcome-section { gap:35px;padding-block:60px; }
+  .welcome-photo-stack { min-height:340px; }
+  .welcome-photo-main { width:82%;height:270px; }
+  .welcome-photo-detail { width:56%;height:190px; }
+  .home-gallery-section { padding:62px 20px 70px; }
+  .home-gallery-heading { align-items:flex-start;flex-direction:column; }
+  .home-gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:9px; }
+  .home-gallery-photo { height:220px; }
+  .home-gallery-photo:last-child { display:none; }
+  .home-gallery-photo:nth-child(even) { margin-top:14px; }
+  .kindwords-card { min-height:198px;padding:20px; }
+}
+
+/* Last word on palette and gallery: override legacy page-specific styles. */
+.adorn-site .about-page-intro,.adorn-site .contact-intro,.adorn-site .services-page-head,.adorn-site .vendors-page-head,.adorn-site .gallery-page-intro { background:#f5e9e5 !important;background-color:#f5e9e5 !important; }
+.adorn-site .about-page-intro h1 em,.adorn-site .contact-intro h1 em,.adorn-site .services-page-head h1 em,.adorn-site .vendors-page-head h1 em,.adorn-site .gallery-page-intro h1 em { color:#985463 !important; }
+.adorn-site .home-gallery-section { background:#f5eee5 !important; }
+.adorn-site .home-gallery-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:clamp(170px,18vw,255px) clamp(170px,18vw,255px);gap:13px;align-items:stretch;grid-auto-flow:row; }
+.adorn-site .home-gallery-photo { position:relative;display:block;width:100%;height:auto !important;min-width:0;min-height:0;margin:0 !important;overflow:hidden;border:5px solid #fffdfa;background:#eadbd7;box-shadow:0 14px 34px #542b3517; }
+.adorn-site .home-gallery-photo-1 { grid-column:1;grid-row:1 / 3; }
+.adorn-site .home-gallery-photo-2 { grid-column:2 / 4;grid-row:1; }
+.adorn-site .home-gallery-photo-3 { grid-column:4;grid-row:1; }
+.adorn-site .home-gallery-photo-4 { grid-column:2;grid-row:2; }
+.adorn-site .home-gallery-photo-5 { grid-column:3 / 5;grid-row:2; }
+.adorn-site .home-gallery-photo img { position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;object-fit:cover; }
+.adorn-site .gallery-page-grid { grid-auto-rows:clamp(210px,23vw,330px);align-items:stretch; }
+.adorn-site .gallery-page-photo,.adorn-site .gallery-page-photo:nth-child(3n+2),.adorn-site .gallery-page-photo:nth-child(5n+1) { min-height:0;height:100%;grid-row:span 1;background:#eadbd7; }
+.adorn-site .gallery-page-photo img { position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:cover; }
+.adorn-site .welcome-photo-stack img { border:5px solid #fffdfa !important; }
+@media(max-width:760px) {
+  .adorn-site .home-gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,170px);gap:9px; }
+  .adorn-site .home-gallery-photo-1 { grid-column:1;grid-row:1 / 3; }
+  .adorn-site .home-gallery-photo-2 { grid-column:2;grid-row:1; }
+  .adorn-site .home-gallery-photo-3 { grid-column:2;grid-row:2; }
+  .adorn-site .home-gallery-photo-4 { grid-column:1;grid-row:3; }
+  .adorn-site .home-gallery-photo-5 { grid-column:2;grid-row:3; }
+  .adorn-site .home-gallery-photo:last-child { display:block; }
+  .adorn-site .gallery-page-grid { grid-auto-rows:230px; }
+}
+
+/* Warm up legacy sections and simplify the team portraits. */
+.adorn-site .kindwords-section,.adorn-site .kindwords-invite { background:#f5eee5 !important; }
+.adorn-site .kindwords-section { color:#34282a; }
+.adorn-site .kindwords-invite { border-color:#e4d3ca !important; }
+.adorn-site .kindwords-card { background:#fffdfa !important;border-color:#e8dcd6 !important; }
+.adorn-site .kindwords-invite h3 em,.adorn-site .kindwords-heading h2 em { color:#985463 !important; }
+.adorn-site .about-last-call { background:#f5e9e5 !important; }
+.adorn-site .about-last-call h2 em { color:#985463 !important; }
+.adorn-site .team-section { background:#fbf7f1 !important; }
+.adorn-site .team-grid { gap:18px; }
+.adorn-site .team-card { position:relative;display:block;width:100%;min-width:0;padding:0;overflow:hidden;border:0;background:#eadbd7;text-align:left;cursor:pointer; }
+.adorn-site .team-card-photo { display:block;height:clamp(260px,31vw,390px);overflow:hidden;background:#eadbd7; }
+.adorn-site .team-card-photo>img { display:block;width:100%;height:100%;object-fit:cover;transition:filter .65s ease,transform .8s cubic-bezier(.2,.7,.25,1); }
+.adorn-site .team-card:hover .team-card-photo>img { transform:scale(1.035); }
+.adorn-site .team-member-overlay { position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;background:#542b3540;color:#fffdfa;text-align:center;opacity:0;transition:opacity .35s ease,backdrop-filter .35s ease; }
+.adorn-site .team-member-overlay strong { font-family:var(--serif);font-size:clamp(23px,2.5vw,34px);font-weight:400; }
+.adorn-site .team-member-overlay small { color:#fffdfa;font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase; }
+.adorn-site .team-card.is-active .team-card-photo>img { filter:blur(7px) brightness(.62);transform:scale(1.08); }
+.adorn-site .team-card.is-active .team-member-overlay { opacity:1;backdrop-filter:blur(2px); }
+.adorn-site .team-card-photo>span:not(.team-member-overlay) { top:12px;right:13px;bottom:auto;left:auto;color:#fffdfa;font-size:9px; }
+.adorn-site .home-gallery-photo { border-width:2px !important;box-shadow:0 20px 45px #542b3530,0 0 28px #d899a526 !important;transition:transform .35s ease,box-shadow .35s ease; }
+.adorn-site .home-gallery-photo:hover { z-index:1;transform:translateY(-4px);box-shadow:0 26px 54px #542b3540,0 0 34px #d899a53a !important; }
+.adorn-site .home-gallery-photo img { transition:transform .8s cubic-bezier(.2,.7,.25,1),opacity .45s ease;animation:gallery-soft-arrive .55s ease both; }
+@keyframes gallery-soft-arrive { from { opacity:.55;transform:scale(1.035); } to { opacity:1;transform:scale(1); } }
+@media(max-width:760px) { .adorn-site .team-card-photo { height:clamp(210px,56vw,320px); } }
+
+/* Separate adjacent homepage sections with distinct, coordinated surfaces. */
+.adorn-site .services-home-section { background:#fffdfa !important; }
+.adorn-site .home-gallery-section { background:#f3e4e1 !important; }
+.adorn-site .kindwords-section,.adorn-site .kindwords-invite { background:#fbf7f1 !important; }
+
+/* Alternating homepage section surfaces: cream, blush, white, cream. */
+.adorn-site .welcome-section { background:#f5eee5 !important; }
+.adorn-site .services-home-section { background:#f3e4e1 !important; }
+.adorn-site .home-gallery-section { background:#fffdfa !important; }
+.adorn-site .kindwords-section,.adorn-site .kindwords-invite { background:#fbf7f1 !important; }
+
+/* Gallery in cream; review carousel in blush; review invitation back in cream. */
+.adorn-site .home-gallery-section { background:#f5eee5 !important; }
+.adorn-site .kindwords-section { background:#f3e4e1 !important; }
+.adorn-site .kindwords-invite { background:#fbf7f1 !important; }
+
+/* Give the review invitation its own taller cream panel. */
+.adorn-site .kindwords-invite { min-height:390px;padding:58px 28px 64px !important; }
+@media(max-width:760px) { .adorn-site .kindwords-invite { min-height:340px;padding:48px 20px !important; } }
+
+/* About page finish: a maroon and blush nav, cream story section, blush team gallery. */
+.adorn-site .adorn-header.about-header {
+  border-bottom:1px solid #d79ba5 !important;
+  background:linear-gradient(105deg,#542b35 0%,#633541 62%,#754450 100%) !important;
+  box-shadow:0 8px 24px #542b3524;
+}
+.adorn-site .about-header .adorn-nav>a,
+.adorn-site .about-header .nav-services>button { color:#fffdfa !important;text-shadow:0 1px 12px #21151935; }
+.adorn-site .about-header .adorn-nav>a::after,
+.adorn-site .about-header .nav-services>button::after { background:#eab8bf !important; }
+.adorn-site .about-header .adorn-wordmark { color:#fffdfa !important; }
+.adorn-site .about-header .adorn-wordmark .crown-mark { stroke:#e5c991 !important; }
+.adorn-site .about-header .adorn-wordmark small { color:#f0d9d6 !important; }
+.adorn-site .about-header .booking-nav-link { color:#fffdfa !important;border-color:#e5c991 !important; }
+.adorn-site .about-feature { background:#fbf7f1 !important; }
+.adorn-site .team-section { background:#f3e4e1 !important; }
+.adorn-site .team-card-photo { position:relative;isolation:isolate; }
+.adorn-site .team-card-photo>img { position:relative;z-index:0; }
+.adorn-site .team-member-overlay { z-index:2;visibility:hidden;pointer-events:none;background:#542b3575;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease,visibility .35s ease,backdrop-filter .35s ease; }
+.adorn-site .team-card.is-active .team-member-overlay { visibility:visible;opacity:1;transform:translateY(0); }
+.adorn-site .team-card.is-active .team-card-photo>img { filter:blur(7px) brightness(.58) !important;transform:scale(1.08); }
+
+/* Services page: warm cream listing and no closing promo banner. */
+.adorn-site .services-directory { background:#fbf7f1 !important; }
+
+/* Public navigation stays transparent, with the home page's balanced layout. */
+.adorn-site .adorn-header:not(.home-header) { background:transparent !important;border:0 !important;box-shadow:none !important;backdrop-filter:none !important; }
+.adorn-site .adorn-nav>a::after,
+.adorn-site .nav-services>button::after { display:none !important; }
+.adorn-site .about-header .adorn-nav>a,
+.adorn-site .about-header .nav-services>button,
+.adorn-site .about-header .booking-nav-link { color:#542b35 !important;text-shadow:none !important; }
+.adorn-site .about-header .adorn-wordmark { color:#542b35 !important; }
+.adorn-site .about-header .adorn-wordmark .crown-mark { stroke:#a47b50 !important; }
+.adorn-site .about-header .adorn-wordmark small { color:#8d4657 !important; }
+.adorn-site .about-header .booking-nav-link { border:0 !important; }
+
+/* Let the About navigation sit over its blush intro instead of a separate strip. */
+.adorn-site .adorn-header.about-header {
+  position:absolute !important;top:0;right:0;left:0;z-index:40;
+  background:transparent !important;border:0 !important;box-shadow:none !important;
+}
+.adorn-site .about-page-intro { padding-top:150px !important; }
+@media(max-width:760px) {
+  .adorn-site .adorn-header.about-header { position:absolute !important; }
+  .adorn-site .about-page-intro { padding-top:190px !important; }
+}
+
+/* Shared maroon glass hero treatment for every public page intro. */
+.adorn-site .services-page-head,
+.adorn-site .vendors-page-head,
+.adorn-site .about-page-intro,
+.adorn-site .contact-intro,
+.adorn-site .gallery-page-intro {
+  position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(118deg,#492630 0%,#633441 52%,#80505b 100%) !important;
+  color:#fffdfa;
+  border:0;
+}
+.adorn-site .services-page-head::before,
+.adorn-site .vendors-page-head::before,
+.adorn-site .about-page-intro::before,
+.adorn-site .contact-intro::before,
+.adorn-site .gallery-page-intro::before {
+  position:absolute;z-index:-1;top:13%;right:8%;width:min(36vw,440px);height:74%;
+  border:1px solid #fff8;border-radius:3px !important;
+  background:linear-gradient(135deg,#fff4 0%,#f4cbd01c 55%,#fff1 100%);
+  box-shadow:inset 0 1px 0 #fff6,0 24px 55px #26151c25;
+  backdrop-filter:blur(14px);transform:rotate(-5deg);content:"";
+}
+.adorn-site .services-page-head .eyebrow,
+.adorn-site .vendors-page-head .eyebrow,
+.adorn-site .about-page-intro .eyebrow,
+.adorn-site .contact-intro .eyebrow,
+.adorn-site .gallery-page-intro .eyebrow { color:#f0c9ce !important; }
+.adorn-site .services-page-head h1,
+.adorn-site .vendors-page-head h1,
+.adorn-site .about-page-intro h1,
+.adorn-site .contact-intro h1,
+.adorn-site .gallery-page-intro h1 { position:relative;color:#fffdfa; }
+.adorn-site .services-page-head h1 em,
+.adorn-site .vendors-page-head h1 em,
+.adorn-site .about-page-intro h1 em,
+.adorn-site .contact-intro h1 em,
+.adorn-site .gallery-page-intro h1 em { color:#efbac3 !important; }
+.adorn-site .services-page-head p,
+.adorn-site .vendors-page-head p,
+.adorn-site .about-page-intro p,
+.adorn-site .contact-intro p,
+.adorn-site .gallery-page-intro p { position:relative;color:#f5e7e3 !important; }
+.adorn-site .services-head-doodle { color:#efbac3; }
+.adorn-site .adorn-header:not(.home-header) { position:absolute !important;top:0;right:0;left:0;z-index:40; }
+.adorn-site .adorn-header:not(.home-header) .adorn-nav>a,
+.adorn-site .adorn-header:not(.home-header) .nav-services>button,
+.adorn-site .adorn-header:not(.home-header) .booking-nav-link { color:#fffdfa !important;text-shadow:0 1px 12px #24151966; }
+.adorn-site .adorn-header:not(.home-header) .adorn-wordmark { color:#fffdfa !important; }
+.adorn-site .adorn-header:not(.home-header) .adorn-wordmark .crown-mark { stroke:#e5c991 !important; }
+.adorn-site .adorn-header:not(.home-header) .adorn-wordmark small { color:#f0d9d6 !important; }
+.adorn-site .adorn-header:not(.home-header) .booking-nav-link { border:0 !important; }
+.adorn-site .services-page-head { padding-top:150px; }
+.adorn-site .vendors-page-head { padding-top:150px; }
+.adorn-site .contact-intro { padding-top:150px; }
+.adorn-site .gallery-page-intro { padding-top:150px; }
+.adorn-site .about-page-intro { padding-top:190px !important; }
+.adorn-site .service-detail-hero { background-color:#542b35; }
+.adorn-site .service-detail-hero::before { background:linear-gradient(90deg,#28171ddd 0%,#542b35b8 52%,#542b3529 100%); }
+@media(max-width:760px) {
+  .adorn-site .services-page-head,.adorn-site .vendors-page-head,.adorn-site .contact-intro,.adorn-site .gallery-page-intro { padding-top:185px; }
+  .adorn-site .about-page-intro { padding-top:210px !important; }
+  .adorn-site .services-page-head::before,.adorn-site .vendors-page-head::before,.adorn-site .about-page-intro::before,.adorn-site .contact-intro::before,.adorn-site .gallery-page-intro::before { right:-14%;width:58vw;height:52%; }
+}
+.adorn-site .service-detail-hero { padding-top:150px; }
+@media(max-width:760px) { .adorn-site .service-detail-hero { padding-top:180px; } }
+
+/* Replace the empty decorative rectangle with real frosted glass behind hero copy. */
+.adorn-site .services-page-head::before,
+.adorn-site .vendors-page-head::before,
+.adorn-site .about-page-intro::before,
+.adorn-site .contact-intro::before,
+.adorn-site .gallery-page-intro::before { display:none !important;content:none !important; }
+.adorn-site .page-hero-glass {
+  position:relative;z-index:1;width:min(100%,1080px);margin:0 auto;padding:34px 42px;
+  border:1px solid #fff7;border-radius:4px !important;
+  background:linear-gradient(130deg,#fff2,#f7dfe21c 58%,#fff1);
+  box-shadow:inset 0 1px 0 #fff5,0 18px 52px #27151d28;
+  backdrop-filter:blur(18px) saturate(135%);
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
+}
+.adorn-site .about-page-intro .page-hero-glass,
+.adorn-site .contact-intro .page-hero-glass { max-width:1040px; }
+.adorn-site .service-detail-hero-copy {
+  padding:34px 38px;border:1px solid #fff7;border-radius:4px !important;
+  background:linear-gradient(130deg,#fff2,#f7dfe21c 60%,#fff1);
+  box-shadow:inset 0 1px 0 #fff5,0 18px 52px #27151d28;
+  backdrop-filter:blur(18px) saturate(135%);
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
+}
+@media(max-width:760px) {
+  .adorn-site .page-hero-glass { padding:26px 20px; }
+  .adorn-site .service-detail-hero-copy { padding:26px 20px; }
+}
+
+/* Page heroes keep their own content; share only the maroon glass-like backdrop. */
+.adorn-site .services-page-head,
+.adorn-site .vendors-page-head,
+.adorn-site .about-page-intro,
+.adorn-site .contact-intro,
+.adorn-site .gallery-page-intro {
+  position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(120deg,#492630 0%,#633441 55%,#80505b 100%) !important;
+  color:#fffdfa;border:0;
+}
+.adorn-site .services-page-head::before,
+.adorn-site .vendors-page-head::before,
+.adorn-site .about-page-intro::before,
+.adorn-site .contact-intro::before,
+.adorn-site .gallery-page-intro::before {
+  position:absolute;z-index:0;inset:0;display:block;content:"";
+  background:radial-gradient(ellipse at 18% 18%,#f2c8d124 0%,transparent 44%),radial-gradient(ellipse at 86% 80%,#d79ba52a 0%,transparent 39%),linear-gradient(115deg,#ffffff0c,#f3cbd011 48%,#fff1);
+  backdrop-filter:blur(9px) saturate(125%);
+  -webkit-backdrop-filter:blur(9px) saturate(125%);
+  pointer-events:none;
+}
+.adorn-site .services-page-head>*,
+.adorn-site .vendors-page-head>*,
+.adorn-site .about-page-intro>*,
+.adorn-site .contact-intro>*,
+.adorn-site .gallery-page-intro>* { position:relative;z-index:1; }
+.adorn-site .services-page-head .eyebrow,
+.adorn-site .vendors-page-head .eyebrow,
+.adorn-site .about-page-intro .eyebrow,
+.adorn-site .contact-intro .eyebrow,
+.adorn-site .gallery-page-intro .eyebrow { color:#f0c9ce !important; }
+.adorn-site .services-page-head h1,
+.adorn-site .vendors-page-head h1,
+.adorn-site .about-page-intro h1,
+.adorn-site .contact-intro h1,
+.adorn-site .gallery-page-intro h1 { color:#fffdfa; }
+.adorn-site .services-page-head h1 em,
+.adorn-site .vendors-page-head h1 em,
+.adorn-site .about-page-intro h1 em,
+.adorn-site .contact-intro h1 em,
+.adorn-site .gallery-page-intro h1 em { color:#efbac3 !important; }
+.adorn-site .services-page-head p,
+.adorn-site .vendors-page-head p,
+.adorn-site .about-page-intro p,
+.adorn-site .contact-intro p,
+.adorn-site .gallery-page-intro p { color:#f5e7e3 !important; }
+.adorn-site .service-detail-hero-copy { border:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0; }
+
+/* Use the same photo-led maroon wash on inner-page heroes, without home branding/cards. */
+.adorn-site .services-page-head,
+.adorn-site .vendors-page-head,
+.adorn-site .about-page-intro,
+.adorn-site .contact-intro,
+.adorn-site .gallery-page-intro {
+  background-color:#542b35 !important;
+  background-image:linear-gradient(110deg,#342027d9 0%,#542b35ba 55%,#71444ca8 100%),var(--page-hero-image,linear-gradient(120deg,#492630,#80505b)) !important;
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+.adorn-site .services-page-head::before,
+.adorn-site .vendors-page-head::before,
+.adorn-site .about-page-intro::before,
+.adorn-site .contact-intro::before,
+.adorn-site .gallery-page-intro::before {
+  display:block !important;content:"" !important;
+  background:linear-gradient(115deg,#ffffff0e,#f3cbd018 50%,#ffffff08) !important;
+  backdrop-filter:blur(8px) saturate(120%);
+  -webkit-backdrop-filter:blur(8px) saturate(120%);
+}
+
+/* Replace remaining white/lavender service surfaces with cream and blush. */
+.adorn-site .services-directory { background:#fbf7f1 !important; }
+.adorn-site .service-detail-story,.adorn-site .service-detail-more { background:#fbf7f1 !important; }
+.adorn-site .service-detail-includes,.adorn-site .services-bottom-banner { background:#f3e4e1 !important;color:#34282a !important; }
+.adorn-site .services-bottom-banner .eyebrow,.adorn-site .services-bottom-banner h2 em { color:#985463 !important; }
+.adorn-site .service-detail-includes .eyebrow,.adorn-site .service-detail-includes h2,.adorn-site .service-detail-includes h3 { color:#542b35; }
+.adorn-site .service-detail-includes p { color:#766769; }
+.adorn-site .service-detail-story h2 em,.adorn-site .service-detail-more .eyebrow { color:#985463 !important; }
+.adorn-site .gallery-page-grid { background:#f3e4e1 !important; }
+
+/* The hero wash is a full-surface overlay, never a framed glass panel. */
+.adorn-site .services-page-head::before,
+.adorn-site .vendors-page-head::before,
+.adorn-site .about-page-intro::before,
+.adorn-site .contact-intro::before,
+.adorn-site .gallery-page-intro::before {
+  position:absolute !important;inset:0 !important;top:0 !important;right:0 !important;bottom:0 !important;left:0 !important;
+  width:auto !important;height:auto !important;transform:none !important;
+  border:0 !important;border-radius:0 !important;box-shadow:none !important;
+}
+
+/* Remove the lingering lavender fill from the service help cards. */
+.adorn-site .service-includes-grid { border-color:#e4d3ca !important; }
+.adorn-site .service-includes-grid article { background:#fbf7f1 !important;border-color:#e4d3ca !important; }
+.adorn-site .service-includes-grid article>span { color:#985463 !important; }
+.adorn-site .service-includes-grid h3 { color:#542b35 !important; }
+.adorn-site .service-includes-grid p { color:#766769 !important; }
+
+/* Vendors now use the warm maroon/cream/blush palette throughout. */
+.adorn-site .vendor-directory { background:#f3e4e1 !important; }
+.adorn-site .vendor-filter button { border-color:#e4d3ca !important;background:#fbf7f1 !important;color:#542b35 !important; }
+.adorn-site .vendor-filter button.active,.adorn-site .vendor-filter button:hover { border-color:#542b35 !important;background:#542b35 !important;color:#fffdfa !important; }
+.adorn-site .vendor-filter button b { color:#985463; }
+.adorn-site .vendor-filter button.active b,.adorn-site .vendor-filter button:hover b { color:#f0c9ce; }
+.adorn-site .partner-card { border-color:#e4d3ca !important;background:#fbf7f1 !important;box-shadow:0 12px 30px #542b3515 !important; }
+.adorn-site .partner-image,.adorn-site .partner-color-0,.adorn-site .partner-color-1,.adorn-site .partner-color-2,.adorn-site .partner-color-3,.adorn-site .partner-color-4,.adorn-site .partner-color-5 { background:linear-gradient(135deg,#ead4d1,#f5e8df) !important; }
+.adorn-site .partner-image>span { color:#985463 !important; }
+.adorn-site .partner-add { border-color:#fffdfa !important;background:#fbf7f1ed !important;color:#542b35 !important; }
+.adorn-site .partner-add.picked { background:#542b35 !important;color:#fffdfa !important; }
+.adorn-site .partner-meta small { color:#985463 !important; }
+.adorn-site .vendor-empty { border-color:#d9b7b6 !important;background:#fbf7f1 !important; }
+.adorn-site .vendor-empty>span { color:#985463 !important; }
+.adorn-site .vendor-shortlist-bar { border-color:#e4d3ca !important;background:#fbf7f1ef !important; }
+
+/* Match Services cards to the framed vendor listing treatment. */
+.adorn-site .service-directory-grid {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;
+  border:0 !important;
+}
+.adorn-site .service-directory-card {
+  min-width:0;overflow:hidden;border:1px solid #e4d3ca !important;
+  background:#fbf7f1 !important;box-shadow:0 12px 30px #542b3515 !important;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.adorn-site .service-directory-card:hover {
+  transform:translateY(-4px);background:#fbf7f1 !important;
+  box-shadow:0 20px 42px #542b3526 !important;
+}
+.adorn-site .service-card-image { position:relative;height:clamp(230px,24vw,330px);background:#ead4d1; }
+.adorn-site .service-card-image img { width:100%;height:100%;object-fit:cover; }
+.adorn-site .service-card-image::after { background:linear-gradient(0deg,#34202745,transparent 48%); }
+.adorn-site .service-card-count { color:#fffdfa !important;text-shadow:0 1px 8px #34202788; }
+.adorn-site .service-directory-copy {
+  display:flex;min-height:255px;flex-direction:column;align-items:flex-start;
+  padding:22px 22px 24px;background:#fbf7f1;
+}
+.adorn-site .service-directory-copy .eyebrow { color:#985463 !important; }
+.adorn-site .service-directory-copy h2 { margin:10px 0;color:#34282a !important; }
+.adorn-site .service-directory-copy>p { flex:1;color:#766769 !important; }
+.adorn-site .service-explore { margin-top:18px;color:#542b35 !important; }
+@media(max-width:900px) { .adorn-site .service-directory-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:16px; } }
+@media(max-width:560px) {
+  .adorn-site .service-directory-grid { grid-template-columns:1fr;gap:15px; }
+  .adorn-site .service-card-image { height:250px; }
+  .adorn-site .service-directory-copy { min-height:220px;padding:19px; }
+}
+
+/* Compact the Services cards and remove their sequence numbers. */
+.adorn-site .service-card-image { height:clamp(175px,18vw,230px) !important; }
+.adorn-site .service-directory-copy { min-height:185px !important;padding:17px 19px 18px !important; }
+.adorn-site .service-card-count { display:none !important; }
+.adorn-site .service-directory-copy h2 { margin:7px 0 !important;font-size:clamp(22px,2.1vw,30px) !important; }
+.adorn-site .service-directory-copy>p { margin:3px 0 8px !important;font-size:13px;line-height:1.55; }
+.adorn-site .service-explore { margin-top:10px; }
+@media(max-width:560px) {
+  .adorn-site .service-card-image { height:205px !important; }
+  .adorn-site .service-directory-copy { min-height:175px !important; }
+}
+
+/* Shared taller page intros, with the About page setting the common height. */
+.adorn-site .services-page-head,
+.adorn-site .vendors-page-head,
+.adorn-site .about-page-intro,
+.adorn-site .contact-intro,
+.adorn-site .gallery-page-intro,
+.adorn-site .service-detail-hero { min-height:660px !important; }
+.adorn-site .services-page-head { justify-content:flex-start; }
+.adorn-site .about-page-intro { min-height:700px !important;padding:180px 24px 76px !important;justify-content:center; }
+.adorn-site .vendors-page-head,.adorn-site .contact-intro { justify-content:center; }
+.adorn-site .gallery-page-intro { justify-content:flex-end;padding-bottom:76px; }
+.adorn-site .service-detail-hero { align-items:center; }
+.adorn-site .service-detail-hero-copy { max-width:700px; }
+
+/* Keep the home photo strip, and add its page introduction above the cards. */
+.adorn-site .home-hero-message {
+  position:absolute;z-index:5;top:clamp(105px,13vh,145px);left:50%;
+  width:min(820px,88%);transform:translateX(-50%);text-align:center;color:#fffdfa;
+  text-shadow:0 2px 22px #21151988;pointer-events:none;
+}
+.adorn-site .home-hero-message .eyebrow { color:#f0c9ce; }
+.adorn-site .home-hero-message h1 {
+  max-width:820px;margin:8px auto 9px;color:#fffdfa;
+  font-family:var(--serif);font-size:clamp(30px,4.1vw,54px);
+  font-weight:400;letter-spacing:-.045em;line-height:1.02;
+}
+.adorn-site .home-hero-message p { max-width:620px;margin:0 auto;color:#fffdfa;font-size:13px;line-height:1.6; }
+.adorn-site .hero-photo-card,.adorn-site .hero-photo-card:nth-child(even) { height:min(54svh,620px) !important; }
+
+/* Services cards: make the framed image and copy cards much shorter. */
+.adorn-site .service-card-image { height:clamp(145px,14vw,190px) !important; }
+.adorn-site .service-directory-copy { min-height:158px !important;padding:14px 17px 15px !important; }
+.adorn-site .service-directory-copy h2 { margin:5px 0 !important;font-size:clamp(21px,1.8vw,26px) !important; }
+.adorn-site .service-directory-copy>p { margin:2px 0 5px !important;font-size:12px;line-height:1.45; }
+.adorn-site .service-explore { margin-top:7px; }
+@media(max-width:760px) {
+  .adorn-site .services-page-head,.adorn-site .vendors-page-head,.adorn-site .contact-intro,.adorn-site .gallery-page-intro,.adorn-site .service-detail-hero { min-height:570px !important; }
+  .adorn-site .about-page-intro { min-height:590px !important;padding:185px 20px 55px !important; }
+  .adorn-site .home-hero-message { top:145px;width:92%; }
+  .adorn-site .home-hero-message h1 { font-size:clamp(28px,8vw,40px); }
+  .adorn-site .home-hero-message p { font-size:11px; }
+  .adorn-site .hero-photo-card,.adorn-site .hero-photo-card:nth-child(even) { height:44svh !important; }
+  .adorn-site .service-card-image { height:175px !important; }
+  .adorn-site .service-directory-copy { min-height:155px !important; }
+}
+
+/* Match every inner-page hero to the slightly taller About hero. */
+.adorn-site .services-page-head,.adorn-site .vendors-page-head,.adorn-site .about-page-intro,.adorn-site .contact-intro,.adorn-site .gallery-page-intro,.adorn-site .service-detail-hero { min-height:700px !important; }
+@media(max-width:760px) { .adorn-site .services-page-head,.adorn-site .vendors-page-head,.adorn-site .about-page-intro,.adorn-site .contact-intro,.adorn-site .gallery-page-intro,.adorn-site .service-detail-hero { min-height:590px !important; } }
+
+/* Shorter, centered inner-page heroes with fuller copy. */
+.adorn-site .services-page-head,.adorn-site .vendors-page-head,.adorn-site .about-page-intro,.adorn-site .contact-intro,.adorn-site .gallery-page-intro,.adorn-site .service-detail-hero { min-height:620px !important; }
+.adorn-site .services-page-head,.adorn-site .vendors-page-head,.adorn-site .about-page-intro,.adorn-site .contact-intro,.adorn-site .gallery-page-intro { text-align:center !important; }
+.adorn-site .services-page-head>div { width:min(100%,900px);margin:0 auto; }
+.adorn-site .services-page-head p,.adorn-site .vendors-page-head p,.adorn-site .about-page-intro p,.adorn-site .contact-intro p,.adorn-site .gallery-page-intro p { max-width:700px;margin:20px auto 0 !important;font-size:15px;line-height:1.8; }
+.adorn-site .service-detail-hero-copy { max-width:760px;text-align:center; }
+.adorn-site .service-detail-hero-copy>p { max-width:620px;margin:17px auto 26px; }
+.adorn-site .service-detail-hero-copy .pill-button { margin-inline:auto; }
+.adorn-site .service-detail-index { right:0;bottom:20px;left:0;text-align:center; }
+.adorn-site .service-directory-card { display:flex;flex-direction:column; }
+.adorn-site .service-card-image { height:clamp(135px,13vw,170px) !important;flex:none; }
+.adorn-site .service-directory-copy { min-height:138px !important;padding:12px 15px !important; }
+.adorn-site .service-directory-copy h2 { margin:4px 0 !important;font-size:clamp(20px,1.65vw,24px) !important; }
+.adorn-site .service-directory-copy>p { flex:0 0 auto !important;margin:2px 0 3px !important;font-size:11px;line-height:1.4; }
+.adorn-site .service-explore { margin-top:3px !important;font-size:9px; }
+.adorn-site .partner-arrow { display:none !important; }
+@media(max-width:760px) {
+  .adorn-site .services-page-head,.adorn-site .vendors-page-head,.adorn-site .about-page-intro,.adorn-site .contact-intro,.adorn-site .gallery-page-intro,.adorn-site .service-detail-hero { min-height:520px !important; }
+  .adorn-site .services-page-head p,.adorn-site .vendors-page-head p,.adorn-site .about-page-intro p,.adorn-site .contact-intro p,.adorn-site .gallery-page-intro p { font-size:13px; }
+  .adorn-site .service-card-image { height:155px !important; }
+  .adorn-site .service-directory-copy { min-height:132px !important; }
+}
+
+/* Keep card dimensions while giving photography more of each card. */
+.adorn-site .service-directory-card { height:405px; }
+.adorn-site .service-card-image { height:60% !important;flex:none; }
+.adorn-site .service-directory-copy { height:40%;min-height:0 !important;flex:1;padding:12px 15px !important; }
+.adorn-site .service-directory-copy>p { margin:3px 0 0 !important; }
+@media(max-width:900px) { .adorn-site .service-directory-card { height:380px; } }
+@media(max-width:560px) { .adorn-site .service-directory-card { height:360px; } }
+
+/* Compact all non-home, non-About heroes around their copy. */
+.adorn-site .services-page-head,
+.adorn-site .vendors-page-head,
+.adorn-site .contact-intro,
+.adorn-site .gallery-page-intro,
+.adorn-site .service-detail-hero {
+  min-height:520px !important;
+  padding-top:112px !important;
+  padding-bottom:54px !important;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+.adorn-site .services-page-head>div { margin:auto; }
+.adorn-site .service-detail-hero { align-items:center;padding-right:8vw;padding-left:8vw; }
+.adorn-site .service-detail-hero-copy { margin:auto; }
+@media(max-width:760px) {
+  .adorn-site .services-page-head,
+  .adorn-site .vendors-page-head,
+  .adorn-site .contact-intro,
+  .adorn-site .gallery-page-intro,
+  .adorn-site .service-detail-hero {
+    min-height:450px !important;
+    padding-top:105px !important;
+    padding-bottom:40px !important;
+  }
+}
+
+/* Let each service card end directly after its description. */
+.adorn-site .service-directory-grid { align-items:start !important; }
+.adorn-site .service-directory-card { height:auto !important;align-self:start; }
+.adorn-site .service-card-image { height:230px !important;flex:none; }
+.adorn-site .service-directory-copy { height:auto !important;min-height:0 !important;flex:0 0 auto !important;padding:12px 15px 15px !important; }
+.adorn-site .service-directory-copy>p { margin:2px 0 0 !important; }
+@media(max-width:900px) { .adorn-site .service-card-image { height:210px !important; } }
+@media(max-width:560px) { .adorn-site .service-card-image { height:195px !important; } }
+
+/* Slightly taller five-photo Home hero cards. */
+.adorn-site .hero-photo-card,.adorn-site .hero-photo-card:nth-child(even) { height:min(60svh,670px) !important; }
+@media(max-width:760px) { .adorn-site .hero-photo-card,.adorn-site .hero-photo-card:nth-child(even) { height:48svh !important; } }
+
+/* Match Services and service-detail hero heights to the About hero. */
+.adorn-site .services-page-head,.adorn-site .service-detail-hero { min-height:700px !important; }
+@media(max-width:760px) { .adorn-site .services-page-head,.adorn-site .service-detail-hero { min-height:590px !important; } }
+
+/* Give the Home hero photos another small height increase. */
+.adorn-site .hero-photo-card,.adorn-site .hero-photo-card:nth-child(even) { height:min(68svh,760px) !important; }
+@media(max-width:760px) { .adorn-site .hero-photo-card,.adorn-site .hero-photo-card:nth-child(even) { height:52svh !important; } }
+
+/* Keep the Services hero at its compact size and bring About down to match it. */
+.adorn-site .services-page-head,.adorn-site .service-detail-hero,.adorn-site .about-page-intro { min-height:520px !important; }
+@media(max-width:760px) { .adorn-site .services-page-head,.adorn-site .service-detail-hero,.adorn-site .about-page-intro { min-height:450px !important; } }
+
+/* Add a little separation between the Home hero copy and photo rail. */
+.adorn-site .adorn-hero-gallery { gap:26px !important; }
+
+/* Make service cards read as editorial photo tiles with captions directly on the image. */
+.adorn-site .service-directory-grid { margin-top:0 !important; }
+.adorn-site .service-directory-card { position:relative;display:block !important;height:clamp(300px,27vw,390px) !important;overflow:hidden;border:1px solid #ead8cf;background:#4d2933;box-shadow:0 14px 34px #492a3018; }
+.adorn-site .service-card-image { position:absolute;inset:0;height:100% !important; }
+.adorn-site .service-card-image img { transition:transform .65s cubic-bezier(.2,.7,.2,1); }
+.adorn-site .service-directory-card:hover .service-card-image img { transform:scale(1.045); }
+.adorn-site .service-card-image::after { position:absolute;inset:35% 0 0;background:linear-gradient(0deg,#351b25e8 0%,#351b2570 46%,transparent 100%) !important;content:""; }
+.adorn-site .service-directory-copy { position:absolute;z-index:2;right:0;bottom:0;left:0;height:auto !important;min-height:0 !important;padding:26px 24px 23px !important;background:transparent !important;color:#fff8f1;pointer-events:none; }
+.adorn-site .service-directory-copy .eyebrow { color:#f2c9c4 !important;font-size:9px;letter-spacing:.16em; }
+.adorn-site .service-directory-copy h2 { margin:7px 0 5px !important;color:#fffaf4 !important;font-size:clamp(23px,2vw,31px) !important; }
+.adorn-site .service-directory-copy>p { max-width:440px;margin:0 !important;color:#fff5ee !important;font-size:13px;line-height:1.5; }
+.adorn-site .service-card-count { display:none !important; }
+@media(max-width:900px) { .adorn-site .service-directory-card { height:340px !important; } }
+@media(max-width:560px) { .adorn-site .service-directory-card { height:320px !important; } .adorn-site .service-directory-copy { padding:22px 18px 19px !important; } }
+
+/* Rounded, full-photo vendor cards use the same caption treatment as Services. */
+.adorn-site .service-directory-card,.adorn-site .partner-card { border-radius:16px !important; }
+.adorn-site .partner-card { position:relative;display:block !important;height:390px;overflow:hidden;border:1px solid #ead8cf !important;background:#4d2933 !important;box-shadow:0 14px 34px #492a3018 !important; }
+.adorn-site .partner-image { position:absolute;inset:0;height:100% !important;overflow:hidden;border-radius:inherit; }
+.adorn-site .partner-image>img { width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1); }
+.adorn-site .partner-card:hover .partner-image>img { transform:scale(1.045); }
+.adorn-site .partner-image::after { position:absolute;z-index:1;inset:35% 0 0;background:linear-gradient(0deg,#351b25e8 0%,#351b2570 46%,transparent 100%);content:""; }
+.adorn-site .partner-image>span { position:absolute;inset:0;display:grid;place-items:center;font-size:90px; }
+.adorn-site .partner-meta { position:absolute;z-index:2;right:0;bottom:0;left:0;padding:26px 22px 21px;background:transparent !important;color:#fff8f1;pointer-events:none; }
+.adorn-site .partner-meta .eyebrow { color:#f2c9c4 !important;font-size:9px;letter-spacing:.16em; }
+.adorn-site .partner-meta h2 { margin:7px 0 5px;color:#fffaf4 !important;font-size:clamp(22px,1.9vw,29px); }
+.adorn-site .partner-meta p { margin:0 0 8px;color:#fff5ee !important;font-size:13px;line-height:1.5; }
+.adorn-site .partner-meta small { color:#f2c9c4 !important; }
+.adorn-site .partner-add { position:absolute;z-index:3;top:14px;right:14px;bottom:auto !important;width:max-content;height:auto !important;min-height:0 !important;border:1px solid #fff9 !important;border-radius:2px;padding:8px 12px;background:#fbf7f1ed !important;color:#542b35 !important;line-height:1.25; }
+.adorn-site .partner-add.picked { background:#542b35 !important;color:#fffdfa !important; }
+@media(max-width:900px) { .adorn-site .partner-card { height:350px; } }
+@media(max-width:560px) { .adorn-site .partner-card { height:320px; } .adorn-site .partner-meta { padding:22px 17px 18px; } }
+
+/* Smaller team portraits with a soft lift and hover-only introductions. */
+.adorn-site .team-grid { grid-template-columns:repeat(4,minmax(0,1fr));gap:18px; }
+.adorn-site .team-card { overflow:hidden;border:1px solid #ead8cf;border-radius:15px;background:#fbf7f1;box-shadow:0 12px 28px #542b351b;transition:transform .3s ease,box-shadow .3s ease; }
+.adorn-site .team-card:hover,.adorn-site .team-card:focus-visible { transform:translateY(-4px);box-shadow:0 19px 36px #542b3528;outline:none; }
+.adorn-site .team-card-photo { height:clamp(240px,22vw,300px);border-radius:inherit; }
+.adorn-site .team-card-photo>img { transition:filter .45s ease,transform .65s ease; }
+.adorn-site .team-member-overlay { z-index:2;visibility:hidden;opacity:0;background:#542b354d;backdrop-filter:blur(0);transform:translateY(8px);transition:opacity .35s ease,transform .35s ease,visibility .35s ease,backdrop-filter .35s ease; }
+.adorn-site .team-card:hover .team-member-overlay,.adorn-site .team-card:focus-visible .team-member-overlay { visibility:visible;opacity:1;backdrop-filter:blur(2px);transform:translateY(0); }
+.adorn-site .team-card:hover .team-card-photo>img,.adorn-site .team-card:focus-visible .team-card-photo>img { filter:blur(6px) brightness(.58);transform:scale(1.07); }
+@media(max-width:1000px) { .adorn-site .team-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:760px) { .adorn-site .team-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:14px; }.adorn-site .team-card-photo { height:clamp(210px,44vw,280px); } }
+
+/* Four-column footer in the site's maroon and cream palette. */
+.adorn-site .adorn-footer { background:#3b2229 !important;color:#fbf4ed !important; }
+.adorn-site .footer-main { grid-template-columns:1.25fr .78fr .88fr 1.2fr;gap:clamp(28px,4vw,64px);padding-top:66px;padding-bottom:58px; }
+.adorn-site .footer-brand-column .adorn-wordmark { color:#fff8f0 !important; }
+.adorn-site .footer-brand-column .crown-mark { stroke:#d5ad77 !important; }
+.adorn-site .footer-script { margin:26px 0 5px !important;color:#f3d8d2 !important;font-family:var(--serif);font-size:23px !important;font-style:italic;line-height:1.25 !important; }
+.adorn-site .footer-tagline { margin:0 !important;color:#dfc9bf !important;font-size:11px;letter-spacing:.12em;line-height:1.8; }
+.adorn-site .footer-column { gap:15px; }
+.adorn-site .footer-column>span { margin:5px 0 7px;color:#dcb6a7 !important;font-size:10px;letter-spacing:.2em; }
+.adorn-site .footer-column a,.adorn-site .footer-column p,.adorn-site .footer-column address,.adorn-site .footer-column .footer-detail-missing { color:#f5e9de !important;font-size:12px;font-style:normal;line-height:1.8; }
+.adorn-site .footer-column a:hover { color:#e8bb8b !important; }
+.adorn-site .footer-contact-column address { max-width:260px; }
+.adorn-site .footer-contact-column .footer-detail-missing { color:#cbb8ad !important;font-size:11px; }
+.adorn-site .footer-bottom { border-color:#f5e9de2b;color:#d8c7bd; }
+.adorn-site .footer-bottom a { color:#e8c29e !important; }
+@media(max-width:900px) { .adorn-site .footer-main { grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px; } }
+@media(max-width:560px) { .adorn-site .footer-main { grid-template-columns:1fr;gap:28px;padding:42px 22px 36px; }.adorn-site .footer-script { margin-top:18px !important;font-size:21px !important; } }

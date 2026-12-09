@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { apiRequest } from '../api.js'
+import { apiRequest, assetUrl } from '../api.js'
 import { bookingDraftKey, selectedVendorsKey } from '../data/eventData.js'
 import { useEventSite } from '../context/EventSiteProvider.jsx'
 
@@ -29,7 +29,7 @@ export default function ContactPage() {
   }
   const field = (label, name, props = {}) => <label className="form-field"><span>{label}{props.required && <i> *</i>}</span><input name={name} value={form[name]} onChange={update} {...props}/></label>
   return <>
-    <section className="page-intro contact-intro"><p className="eyebrow">THE FIRST LITTLE STEP</p><h1>Tell us what you’re<br/><em>dreaming up.</em></h1><p>A few details help us get a feel for your day. We’ll take it from there, together.</p></section>
+    <section className="page-intro contact-intro" style={content.heroImage?{'--page-hero-image':`url("${assetUrl(content.heroImage)}")`}:{}}><p className="eyebrow">THE FIRST LITTLE STEP</p><h1>Tell us what you’re<br/><em>dreaming up.</em></h1><p>A few details help us understand what matters most. Share the date, the place or just the feeling you’re imagining—we’ll help you shape the rest.</p></section>
     <section className="contact-wrap section-pad"><div className="contact-note"><p className="eyebrow">A NOTE FROM US</p><h2>There’s no such<br/>thing as <em>too soon.</em></h2><p>Whether you have every detail figured out or only a date and a feeling, we’d love to hear from you.</p><div className="contact-details"><span>✳</span><p>{content.location}<br/>Creating lovely days all over Bangladesh</p></div><div className="contact-details"><span>✉</span><p>{content.contactEmail}<br/>We usually reply within two working days.</p></div></div>
       <form ref={formRef} className="booking-form" onSubmit={submit}><div className="form-heading"><div><p className="eyebrow">YOUR CELEBRATION</p><h2>Let’s get to know it.</h2></div><span>{chosen.length ? '02' : '01'} / 02</span></div>
         <div className="form-grid">{field('Your name', 'name', { placeholder: 'What should we call you?', required: true, autoComplete: 'name' })}{field('Mobile number', 'phone', { placeholder: '+880 1XXX-XXXXXX', required: true, type: 'tel', autoComplete: 'tel' })}{field('Email address', 'email', { placeholder: 'you@example.com', required: true, type: 'email', autoComplete: 'email' })}{field('Your address', 'address', { placeholder: 'Area, city', required: true, autoComplete: 'street-address' })}{field('Event venue', 'venue', { placeholder: 'Venue or area (if decided)', required: true })}
@@ -39,7 +39,7 @@ export default function ContactPage() {
           {field('Approximate guest count', 'guests', { type: 'number', min: '1', placeholder: 'e.g. 120' })}</div>
         <label className="form-field form-wide"><span>Anything else on your mind?</span><textarea name="notes" value={form.notes} onChange={update} rows="4" placeholder="A colour you love, a special moment, a question…"/></label>
         <div className="form-vendor-summary"><div><span className="eyebrow">YOUR VENDOR SHORTLIST</span><p>{chosen.length ? `${chosen.length} partner${chosen.length === 1 ? '' : 's'} selected` : 'Browse our favourite creative partners, or leave this for later.'}</p></div><Link to="/vendors" className="text-link">{chosen.length ? 'Edit shortlist' : 'Browse vendors'} <span>→</span></Link></div>
-        {chosen.length > 0 && <div className="chosen-chips">{chosen.map((id) => vendors.find((v) => v.id === id)).filter(Boolean).map((v) => <span key={v.id}>{v.name} <b>✓</b></span>)}</div>}
+        {chosen.length > 0 && <div className="chosen-chips">{chosen.map((vendor) => <span key={vendor._id}>{vendor.name} <b>✓</b></span>)}</div>}
         {status && <p className={`form-status ${status.startsWith('Your note') || status.startsWith('Your enquiry') ? 'success' : ''}`} role="status">{status}</p>}
         <button className="button button-outline form-submit" type="button" onClick={() => { if (formRef.current?.reportValidity()) navigate('/vendors') }}>Save details & choose vendors <span>→</span></button>
         <button className="button button-dark form-submit" type="submit" disabled={busy}>{busy ? 'Sending your note…' : 'Send my enquiry'} <span>↗</span></button><p className="form-privacy">Your details stay with us and are only used to plan your celebration.</p>

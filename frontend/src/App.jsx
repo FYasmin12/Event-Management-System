@@ -9,6 +9,7 @@ import ContactPage from './pages/ContactPage.jsx'
 import AboutPage from './pages/AboutPage.jsx'
 import GalleryPage from './pages/GalleryPage.jsx'
 import AdminDashboard from './pages/admin/EventAdminPage.jsx'
+import ContentPage from './pages/ContentPage.jsx'
 
 export default function App() {
   return <Suspense fallback={<div className="event-loading">A little moment…</div>}><Routes>
@@ -21,6 +22,7 @@ export default function App() {
     <Route path="contact" element={<ContactPage />} />
     <Route path="about" element={<AboutPage />} />
     <Route path="gallery" element={<GalleryPage />} />
+    <Route path="p/:slug" element={<ContentPage />} />
     <Route path="*" element={<HomePage />} />
   </Route></Routes></Suspense>
 }

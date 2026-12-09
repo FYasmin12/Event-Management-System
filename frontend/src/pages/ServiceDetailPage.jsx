@@ -11,7 +11,7 @@ export default function ServiceDetailPage() {
   const others = services.filter((item) => item.id !== service.id).slice(0, 3)
   return <>
     <section className="service-detail-hero" style={service.image ? { '--detail-image': `url("${assetUrl(service.image)}")` } : {}}>
-      <div className="service-detail-hero-copy"><Link to="/services" className="service-back-link">← All services</Link><span className="eyebrow">{service.subtitle}</span><h1>{service.title}</h1><p>{service.description}</p><Link to="/contact" className="pill-button pill-cream">Let’s plan yours <span>↗</span></Link></div>
+      <div className="service-detail-hero-copy"><Link to="/services" className="service-back-link">← All services</Link><span className="eyebrow">{service.subtitle}</span><h1>{service.title}</h1><p>{service.description} We’ll shape the details around your people, your venue and the feeling you want everyone to remember.</p><Link to="/contact" className="pill-button pill-cream">Let’s plan yours <span>↗</span></Link></div>
       <span className="service-detail-index">MADE FOR YOUR MOMENT&nbsp; / &nbsp;{service.title.toUpperCase()}</span>
     </section>
     <section className="service-detail-story"><div><span className="eyebrow">YOUR DAY, YOUR WAY</span><h2>A celebration that<br/><em>feels like you.</em></h2></div><div><p>We’ll get to know what matters to you, then bring the right people and thoughtful details together. From the first idea to the final guest leaving, we’ll help the day feel easy, personal and full of joy.</p><p>{service.description} We can shape the plans around your guest list, venue, traditions and budget.</p><Link to="/contact" className="underlined-link">Start a conversation <b>↗</b></Link></div></section>
