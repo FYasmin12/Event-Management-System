@@ -1697,12 +1697,14 @@ body { background:#fcf8f4;color:var(--ink);font-family:var(--sans); }
 .admin-shell .event-image-preview { border-radius:5px !important;background:#f1ded8 !important; }
 .admin-shell .event-image-preview button { border-radius:3px !important;background:#754650 !important;color:#fffaf4 !important;font-size:11px !important; }
 .admin-shell .event-upload-error { color:#8c3943 !important;font-size:12px !important; }
-.adorn-site .kindwords-card { background:#f3e6de !important;border-color:#e7d2c8 !important; }
-.adorn-site .kindwords-carousel .swiper-slide-active .kindwords-card { background:#f3e6de !important; }
+.adorn-site .kindwords-card { background:#fff !important;border-color:#e7d2c8 !important; }
+.adorn-site .kindwords-carousel .swiper-slide-active .kindwords-card { background:#fff !important; }
 .admin-topbar-actions { display:flex;align-items:center;gap:20px; }
 .admin-account-link { border:1px solid #d9b9b0;border-radius:999px;padding:10px 15px;color:#713b46;font-size:10px;font-weight:600;letter-spacing:.06em;text-decoration:none;text-transform:uppercase; }
 .admin-account-link:hover { background:#f3e6de; }
 .admin-signup-form { display:grid;gap:14px; }
 .admin-signup-success { margin:0;border:1px solid #d5b9a9;border-radius:8px;padding:10px;background:#f3e6de;color:#633b3e;font-size:11px;line-height:1.5; }
 .admin-signup-back { margin-top:8px;color:#713b46;font-size:11px;text-align:center; }
+.admin-login-signup { margin:2px 0 0 !important;color:#805a5f !important;font-size:11px !important;text-align:center; }
+.admin-login-signup a { color:#713b46;font-weight:700;text-decoration:underline;text-underline-offset:3px; }
 @media(max-width:680px) { .admin-topbar-actions { align-items:flex-end;flex-direction:column-reverse;gap:9px; }.admin-account-link { padding:8px 11px;font-size:8px; } }

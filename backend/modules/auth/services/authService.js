@@ -102,6 +102,33 @@ export async function registerUser({ name, email, password }) {
   return { requiresVerification: true, email: user.email, ...(sandboxLink ? { sandboxLink } : {}) };
 }
 
+export async function registerAdminUser({ name, email, password, inviteCode }) {
+  if (!process.env.JWT_SECRET?.trim()) throw fail("Authentication is not configured. Add JWT_SECRET to the backend environment.", 503);
+  const configuredInvite = process.env.ADMIN_SIGNUP_KEY?.trim();
+  if (!configuredInvite) throw fail("Admin sign-up is not enabled yet. Configure ADMIN_SIGNUP_KEY on the backend.", 503);
+  if (typeof inviteCode !== "string" || !crypto.timingSafeEqual(
+    crypto.createHash("sha256").update(inviteCode).digest(),
+    crypto.createHash("sha256").update(configuredInvite).digest()
+  )) throw fail("That admin invite code is not valid.", 401);
+  if (typeof name !== "string" || typeof email !== "string" || typeof password !== "string" || !name.trim() || !email.trim() || !password) {
+    throw fail("Name, email, and password are required.", 400);
+  }
+  if (name.trim().length < 2 || name.trim().length > 80) throw fail("Name must be between 2 and 80 characters.", 400);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) throw fail("Enter a valid email address.", 400);
+  if (password.length < 12) throw fail("Admin passwords must be at least 12 characters.", 400);
+
+  const cleanEmail = email.trim().toLowerCase();
+  if (await User.exists({ email: cleanEmail })) throw fail("An account with this email already exists.", 409);
+  let user;
+  try {
+    user = await User.create({ name: name.trim(), email: cleanEmail, password, role: "admin", emailVerified: true });
+  } catch (error) {
+    if (error.code === 11000) throw fail("An account with this email already exists.", 409);
+    throw error;
+  }
+  return { user: publicUser(user), token: createToken(user) };
+}
+
 export async function verifyEmail({ token }) {
   if (typeof token !== "string" || !/^[a-f0-9]{64}$/.test(token)) {
     throw fail("This verification link is not valid.", 400, "INVALID_LINK");

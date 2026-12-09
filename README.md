@@ -17,7 +17,8 @@ An end-to-end event planning and vendor discovery website built for Adorn Events
 - Booking dashboard for reviewing enquiries and changing their status from inquiry to confirmed to completed.
 - Page-by-page website editor for brand details, page copy, services, photos, gallery, and team profiles.
 - Vendor management to add, edit, and remove partner profiles.
-- Admin account creation page, available only to a signed-in administrator.
+- Admin account sign-up link on the sign-in screen, with invite-code protection and automatic JWT sign-in after registration.
+- Signed-in administrators can also create additional admin accounts from the dashboard using their JWT and admin role.
 
 ## How it works
 
@@ -42,7 +43,7 @@ backend/   API, MongoDB models, authentication, email, uploads
 ## Run locally
 
 1. Install Node.js and provide a local MongoDB database or MongoDB Atlas connection.
-2. Create `backend/.env` with `MONGODB_URI`, `JWT_SECRET`, SMTP values, and admin bootstrap values. Add Cloudinary credentials for image hosting. See `backend/README.md` for commands and setup details.
+2. Create `backend/.env` with `MONGODB_URI`, `JWT_SECRET`, SMTP values, and admin bootstrap values. Set a private `ADMIN_SIGNUP_KEY` to allow invite-only admin sign-up from `/admin`. Generate a key with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. Add Cloudinary credentials for image hosting. On Vercel, add the key to the backend project's environment variables and redeploy. See `backend/README.md` for commands and setup details.
 3. From `backend/`, run `npm install`, `npm run admin:create` for the first admin, and `npm run dev`.
 4. From `frontend/` in a second terminal, run `npm install` and `npm run dev`.
 5. Open the Vite URL shown in the terminal. The admin studio is at `/admin`.

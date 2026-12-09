@@ -1,4 +1,4 @@
-import { loginUser, registerUser, resendVerification, verifyEmail } from "../services/authService.js";
+import { loginUser, registerAdminUser, registerUser, resendVerification, verifyEmail } from "../services/authService.js";
 
 // One small helper so every endpoint answers errors the same way.
 function sendError(res, error, fallbackMessage) {
@@ -20,6 +20,15 @@ export async function register(req, res) {
     });
   } catch (error) {
     return sendError(res, error, "Unable to create account.");
+  }
+}
+
+export async function registerAdmin(req, res) {
+  try {
+    const result = await registerAdminUser(req.body ?? {});
+    return res.status(201).json({ success: true, message: "Admin account created.", data: result });
+  } catch (error) {
+    return sendError(res, error, "Unable to create admin account.");
   }
 }
 
