@@ -58,12 +58,52 @@ function mailer() {
   if (!SMTP_HOST || !SMTP_PORT || !SMTP_USER || !SMTP_PASS || !process.env.EMAIL_FROM) throw new AppError('Email delivery is not configured yet. Add SMTP settings to backend/.env.', 503)
   return nodemailer.createTransport({ host: SMTP_HOST, port: Number(SMTP_PORT), secure: process.env.SMTP_SECURE === 'true', auth: { user: SMTP_USER, pass: SMTP_PASS } })
 }
-async function sendSms(to, message) {
-  const { TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM } = process.env
-  if (!TWILIO_ACCOUNT_SID || !TWILIO_AUTH_TOKEN || !TWILIO_FROM) throw new AppError('SMS verification is not configured yet. Choose email or add Twilio settings.', 503)
-  const body = new URLSearchParams({ To: to.startsWith('+') ? to : `+${to}`, From: TWILIO_FROM, Body: message })
-  const response = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${TWILIO_ACCOUNT_SID}/Messages.json`, { method: 'POST', headers: { Authorization: `Basic ${Buffer.from(`${TWILIO_ACCOUNT_SID}:${TWILIO_AUTH_TOKEN}`).toString('base64')}`, 'Content-Type': 'application/x-www-form-urlencoded' }, body })
-  if (!response.ok) throw new AppError('We could not send the text message. Please try email verification.', 502)
+function bookingEmailContent(booking, brandName, confirmed = false) {
+  const heading = confirmed ? 'Booking Confirmation' : 'Booking Enquiry Received'
+  const opening = confirmed
+    ? 'Thank you for trusting us with your event. Your booking has been confirmed. Here are your booking details:'
+    : 'Thank you for trusting us with your event. We have received your enquiry. Here are the details you shared:'
+  const specificServices = booking.selectedVendors?.length
+    ? [...new Set(booking.selectedVendors.map((vendor) => vendor.category).filter(Boolean))].join(', ')
+    : 'None selected'
+  const detailRows = [
+    ['Name', booking.name], ['Email', booking.email], ['Phone', booking.phone],
+    ['Event Date', booking.eventDate], ['Event Time', booking.eventTime],
+    ['Event Location', booking.venue], ['Number of Guests', booking.guests || 'Not specified'],
+    ['Service Package / Budget', booking.budget], ['Main Service Category', booking.eventType],
+    ['Specific Services', specificServices], ['Additional Details', booking.notes || 'None provided'],
+  ]
+  const detailHtml = detailRows.map(([label, value]) => `<li style="margin:0 0 7px"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value)}</li>`).join('')
+  const vendorRows = booking.selectedVendors || []
+  const vendorHtml = vendorRows.length
+    ? `<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin:12px 0 22px;font-size:14px"><thead><tr>${['Vendor Type','Vendor Name','Mobile No','Email','Address'].map((label) => `<th align="left" style="padding:9px 8px;background:#542b36;color:#fff;border:1px solid #d8c2bc">${label}</th>`).join('')}</tr></thead><tbody>${vendorRows.map((vendor) => `<tr>${[vendor.category || '—',vendor.name || '—',vendor.phone || 'Not provided',vendor.email || 'Not provided',vendor.location || 'Not provided'].map((value) => `<td style="padding:8px;border:1px solid #d8c2bc;vertical-align:top">${escapeHtml(value)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+    : '<p style="color:#6d5a5c">No vendors were selected.</p>'
+  const detailText = detailRows.map(([label, value]) => `• ${label}: ${value}`).join('\n')
+  const vendorText = vendorRows.length
+    ? vendorRows.map((vendor) => `• ${vendor.category || 'Vendor'} | ${vendor.name || '—'} | ${vendor.phone || 'Mobile not provided'} | ${vendor.email || 'Email not provided'} | ${vendor.location || 'Address not provided'}`).join('\n')
+    : 'No vendors were selected.'
+  const text = `${heading}\n\nDear ${booking.name},\n\n${opening}\n\n${detailText}\n\nSelected Vendors:\n${vendorText}\n\nWe look forward to making your event special!\n\nWarmly,\n${brandName}`
+  const html = `<div style="margin:0;background:#f5ece7;padding:28px 12px;font-family:Arial,Helvetica,sans-serif;color:#38272a"><div style="max-width:720px;margin:0 auto;background:#fffaf5;border:1px solid #e4d0c7"><div style="padding:18px 28px;background:#542b36;color:#fffaf5;font-family:Georgia,serif;font-size:20px">${escapeHtml(brandName)}</div><div style="padding:26px 28px"><h1 style="margin:0 0 22px;font-family:Georgia,serif;font-size:28px;font-weight:400;color:#38272a">${heading}</h1><p>Dear ${escapeHtml(booking.name)},</p><p>${opening}</p><ul style="padding-left:22px;line-height:1.55">${detailHtml}</ul><h2 style="margin:26px 0 8px;font-family:Georgia,serif;font-size:20px;font-weight:400">Selected Vendors:</h2>${vendorHtml}<p style="margin-top:24px">We look forward to making your event a success!</p><p>Warmly,<br/><strong>${escapeHtml(brandName)}</strong></p></div></div></div>`
+  return { subject: `${heading} · ${brandName}`, html, text }
+}
+export async function updateEventBookingStatus(id, status) {
+  const previous = await EventBooking.findById(id).select('status').lean()
+  if (!previous) throw new AppError('Booking not found.', 404)
+  const booking = await EventBooking.findByIdAndUpdate(id, { status }, { new: true, runValidators: true }).select('-__v -phoneNormalized').lean()
+  if (!booking) throw new AppError('Booking not found.', 404)
+  let notification = { emailSent: null }
+  if (status === 'confirmed' && previous.status !== 'confirmed') {
+    try {
+      const brandName = (await EventSiteContent.findOne({ key: 'site' }).select('brandName').lean())?.brandName || 'Adorn Events'
+      const email = bookingEmailContent(booking, brandName, true)
+      await mailer().sendMail({ from: process.env.EMAIL_FROM, to: booking.email, ...email })
+      notification.emailSent = true
+    } catch (error) {
+      console.error('Booking status confirmation email failed:', error.message)
+      notification = { emailSent: false }
+    }
+  }
+  return { booking, notification }
 }
 
 export async function createBooking(data) {
@@ -73,19 +113,47 @@ export async function createBooking(data) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) throw new AppError('Enter a valid email address.', 400)
   if (Number.isNaN(Date.parse(`${data.eventDate}T${data.eventTime}`))) throw new AppError('Enter a valid event date and time.', 400)
   if (data.selectedVendors && (!Array.isArray(data.selectedVendors) || data.selectedVendors.length > 16)) throw new AppError('The vendor shortlist is not valid.', 400)
-  const smtp = mailer()
-  const booking = await EventBooking.create({ ...Object.fromEntries(required.map((key) => [key, data[key].trim()])), phoneNormalized: normalizedPhone(data.phone), guests: data.guests ? Number(data.guests) : null, notes: String(data.notes || '').slice(0, 3000), selectedVendors: Array.isArray(data.selectedVendors) ? data.selectedVendors : [] })
-  const vendorList = booking.selectedVendors.length ? booking.selectedVendors.map((v) => `<li><b>${escapeHtml(v.name)}</b> — ${escapeHtml(v.category)} · ${escapeHtml(v.note || '')} · ${escapeHtml(v.location || '')} · ${escapeHtml(v.price || '')}</li>`).join('') : '<li>No vendors selected yet</li>'
-  const siteContent = await EventSiteContent.findOne({key:'site'}).select('brandName').lean()
-  const brandName = siteContent?.brandName || 'Adorn Events'
-  const body = `<h2>We’ve received your celebration enquiry</h2><p>Dear ${escapeHtml(booking.name)}, thank you for getting in touch. Here’s a copy of the details you shared:</p><dl>${[['Mobile', booking.phone], ['Email', booking.email], ['Address', booking.address], ['Venue', booking.venue], ['Event', booking.eventType], ['Date', booking.eventDate], ['Time', booking.eventTime], ['Budget', booking.budget], ['Guests', booking.guests || 'Not specified'], ['Notes', booking.notes || 'None']].map(([k, v]) => `<dt><b>${k}</b></dt><dd>${escapeHtml(v)}</dd>`).join('')}</dl><h3>Your vendor shortlist</h3><ul>${vendorList}</ul><p>We’ll be in touch soon. Warmly,<br/>${escapeHtml(brandName)}</p>`
-  try {
-    await smtp.sendMail({ from: process.env.EMAIL_FROM, to: booking.email, subject: `Your ${brandName} celebration enquiry`, html: body })
-  } catch (error) {
-    console.error('Booking confirmation email failed:', error.message)
-    return { id: booking.id, emailSent: false }
+  const idempotencyKey = data.idempotencyKey
+  if (idempotencyKey !== undefined && (typeof idempotencyKey !== 'string' || !/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i.test(idempotencyKey))) throw new AppError('The enquiry submission key is invalid. Please refresh and try again.', 400)
+  let booking = idempotencyKey ? await EventBooking.findOne({ idempotencyKey }) : null
+  if (!booking) {
+    try {
+      booking = await EventBooking.create({ ...Object.fromEntries(required.map((key) => [key, data[key].trim()])), phoneNormalized: normalizedPhone(data.phone), guests: data.guests ? Number(data.guests) : null, notes: String(data.notes || '').slice(0, 3000), selectedVendors: Array.isArray(data.selectedVendors) ? data.selectedVendors : [], ...(idempotencyKey ? { idempotencyKey } : {}) })
+    } catch (error) {
+      if (error.code !== 11000 || !idempotencyKey) throw error
+      booking = await EventBooking.findOne({ idempotencyKey })
+      if (!booking) throw error
+    }
   }
-  return { id: booking.id, emailSent: true }
+  const emailSent = await sendEnquiryReceipt(booking)
+  return { id: booking.id, emailSent }
+}
+
+async function sendEnquiryReceipt(booking) {
+  let claim
+  try {
+    claim = await EventBooking.findOneAndUpdate(
+      { _id: booking._id, enquiryEmailSent: { $ne: true } },
+      { $set: { enquiryEmailSent: true, enquiryEmailSentAt: new Date() } },
+      { new: true },
+    )
+  } catch (error) {
+    console.error('Booking email status could not be checked:', error.name, error.code || '')
+    return false
+  }
+  if (!claim) return Boolean(booking.enquiryEmailSent)
+  try {
+    const smtp = mailer()
+    const siteContent = await EventSiteContent.findOne({ key: 'site' }).select('brandName').lean()
+    const brandName = siteContent?.brandName || 'Adorn Events'
+    const email = bookingEmailContent(booking, brandName, false)
+    await smtp.sendMail({ from: process.env.EMAIL_FROM, to: booking.email, ...email })
+    return true
+  } catch (error) {
+    await EventBooking.updateOne({ _id: booking._id }, { $set: { enquiryEmailSent: false, enquiryEmailSentAt: null } }).catch(() => {})
+    console.error('Booking enquiry email failed:', error.code || error.name, error.message)
+    return false
+  }
 }
 
 export async function listEventReviews() {
@@ -96,19 +164,26 @@ export async function listEventBookings() {
   return EventBooking.find().sort({ createdAt: -1 }).select('-phoneNormalized -__v').lean()
 }
 
-export async function requestReviewOtp({ contact, channel }) {
-  if (typeof contact !== 'string' || !contact.trim() || !['email', 'sms'].includes(channel)) throw new AppError('Enter a booking email or mobile and choose a delivery method.', 400)
-  const value = channel === 'email' ? contact.trim().toLowerCase() : normalizedPhone(contact)
-  if (!value) throw new AppError('Enter a valid contact.', 400)
-  const booking = await EventBooking.findOne({ status: 'completed', ...(channel === 'email' ? { email: value } : { phoneNormalized: value }) }).sort({ createdAt: -1 })
+export async function requestReviewOtp({ email, phone }) {
+  if (typeof email !== 'string' || !email.trim() || typeof phone !== 'string' || !phone.trim()) throw new AppError('Enter both the booking email address and mobile number.', 400)
+  const emailValue = email.trim().toLowerCase()
+  const phoneValue = normalizedPhone(phone)
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue) || !phoneValue) throw new AppError('Enter a valid email address and mobile number.', 400)
+  const booking = await EventBooking.findOne({ status: 'completed', email: emailValue, phoneNormalized: phoneValue }).sort({ createdAt: -1 })
   if (!booking) throw new AppError('We could not find a completed celebration with those details. Please contact us if you think this is a mistake.', 404)
   if (await EventReview.exists({ booking: booking._id })) throw new AppError('A review has already been shared for this celebration. Thank you!', 409)
   const code = String(randomInt(0, 1000000)).padStart(6, '0')
   const brandName = (await EventSiteContent.findOne({key:'site'}).select('brandName').lean())?.brandName || 'Adorn Events'
-  if (channel === 'email') await mailer().sendMail({ from: process.env.EMAIL_FROM, to: booking.email, subject: `Your ${brandName} review code`, text: `Your one time review code is ${code}. It expires in 10 minutes.` })
-  else await sendSms(booking.phone, `${brandName} review code: ${code}. It expires in 10 minutes.`)
-  await EventReviewOtp.create({ contact: value, channel, booking: booking._id, codeHash: createHash('sha256').update(code).digest('hex'), expiresAt: new Date(Date.now() + 10 * 60 * 1000) })
-  return { sent: true }
+  try {
+    await mailer().sendMail({ from: process.env.EMAIL_FROM, to: booking.email, subject: `Your ${brandName} review code`, text: `Your one time review code is ${code}. It expires in 10 minutes.` })
+  } catch (error) {
+    console.error('Review verification email failed:', error.code || error.name, error.message)
+    throw new AppError('We could not send the code by email. Please check the email address or try again later.', 503)
+  }
+  const codeHash = createHash('sha256').update(code).digest('hex')
+  const expiresAt = new Date(Date.now() + 10 * 60 * 1000)
+  await EventReviewOtp.create({ contact: booking.email, channel: 'email', booking: booking._id, codeHash, expiresAt })
+  return { sent: true, channels: ['email'] }
 }
 
 export async function verifyReviewOtp({ contact, channel, otp }) {
@@ -169,7 +244,7 @@ export async function listEventVendors({ includeInactive = false } = {}) {
 export async function saveEventVendor(input, id) {
   if (!input || typeof input !== 'object' || !input.name?.trim() || !input.category?.trim() || !input.description?.trim()) throw new AppError('Vendor name, category and description are required.',400)
   if (input.image !== undefined && !validImage(input.image)) throw new AppError('Vendor image must be uploaded or use an HTTPS URL.',400)
-  const fields = ['name','category','description','phone','email','website','instagram','location','price','image','active','featured','order']
+  const fields = ['showcaseId','name','category','description','phone','email','website','instagram','location','price','image','active','featured','order']
   const update = Object.fromEntries(fields.filter((field) => Object.hasOwn(input,field)).map((field) => [field,input[field]]))
   if (id) {
     const vendor = await EventVendor.findByIdAndUpdate(id,{$set:update},{new:true,runValidators:true}).select('-__v').lean()

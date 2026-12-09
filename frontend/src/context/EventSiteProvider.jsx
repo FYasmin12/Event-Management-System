@@ -12,7 +12,12 @@ export function EventSiteProvider({ children }) {
     setLoading(true)
     const [settings, partners] = await Promise.allSettled([apiRequest('/events/content'), apiRequest('/events/vendors')])
     if (settings.status === 'fulfilled') setContent({ ...defaultSiteContent, ...settings.value })
-    if (partners.status === 'fulfilled') setVendors([...sampleVendors, ...(partners.value || [])])
+    if (partners.status === 'fulfilled') {
+      const saved = partners.value || []
+      const savedShowcaseIds = new Set(saved.map((vendor) => vendor.showcaseId).filter(Boolean))
+      const savedNames = new Set(saved.map((vendor) => vendor.name?.trim().toLowerCase()).filter(Boolean))
+      setVendors([...sampleVendors.filter((vendor) => !savedShowcaseIds.has(vendor._id) && !savedNames.has(vendor.name.toLowerCase())), ...saved])
+    }
     setLoading(false)
   }, [])
   useEffect(() => { refresh() }, [refresh])

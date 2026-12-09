@@ -1,32 +1,50 @@
 # Adorn Events
 
-An event planning and vendor discovery site built with the existing MERN project layout. The starter ZIP described a skincare e-commerce store; its README and shop API contract were inherited project notes, not requirements for this event site.
+An end-to-end event planning and vendor discovery website built for Adorn Events. The project brings the customer experience and the event team’s admin studio together: customers can explore celebrations, shortlist vendors, submit event enquiries, and share a review after their event; admins can manage the website and follow each enquiry through confirmation and completion.
+
+## What I built
+
+### Customer website
+
+- Responsive, multi-page experience for Home, About, Services, individual celebration types, Vendors, Gallery, and Booking / Contact.
+- Service and vendor discovery with category filters, vendor shortlisting, and a shortlist carried into the enquiry form.
+- Booking enquiry form that collects event, date, venue, budget, guest, contact, and vendor details.
+- Customer email receipts, followed by a separate confirmation email when an admin confirms an enquiry.
+- Review submission restricted to completed bookings and verified with a one-time code sent by email.
+
+### Admin studio
+
+- Booking dashboard for reviewing enquiries and changing their status from inquiry to confirmed to completed.
+- Page-by-page website editor for brand details, page copy, services, photos, gallery, and team profiles.
+- Vendor management to add, edit, and remove partner profiles.
+- Admin account creation page, available only to a signed-in administrator.
+
+## How it works
+
+The React frontend communicates with an Express API. The API stores bookings, vendor records, reviews, and site content in MongoDB. Admin sign-in uses JWTs; protected API routes verify the token and enforce the user’s role on the server. Passwords are hashed before storage. Email is sent through Nodemailer and SMTP for event enquiries, booking confirmations, and review codes. The site editor uses Cloudinary for persistent image storage when configured.
+
+## Technology
+
+- **Frontend:** React, Vite, React Router, Swiper
+- **Backend:** Node.js, Express
+- **Database:** MongoDB with Mongoose
+- **Authentication and security:** JWT, bcrypt, role-based access checks
+- **Email:** Nodemailer with SMTP; Ethereal sandbox is the default for account verification emails
+- **Image hosting:** Cloudinary (local disk fallback in development)
+
+## Project layout
+
+```text
+frontend/  Customer-facing website and admin studio
+backend/   API, MongoDB models, authentication, email, uploads
+```
 
 ## Run locally
 
-You do not need XAMPP. This project uses Node.js and MongoDB (a local MongoDB service or MongoDB Atlas).
+1. Install Node.js and provide a local MongoDB database or MongoDB Atlas connection.
+2. Create `backend/.env` with `MONGODB_URI`, `JWT_SECRET`, SMTP values, and admin bootstrap values. Add Cloudinary credentials for image hosting. See `backend/README.md` for commands and setup details.
+3. From `backend/`, run `npm install`, `npm run admin:create` for the first admin, and `npm run dev`.
+4. From `frontend/` in a second terminal, run `npm install` and `npm run dev`.
+5. Open the Vite URL shown in the terminal. The admin studio is at `/admin`.
 
-1. Install Node.js and make a MongoDB database available.
-2. Copy `backend/.env.example` to `backend/.env` and set `MONGODB_URI`, `JWT_SECRET`, and SMTP settings. Add Twilio settings if SMS review codes should be enabled.
-3. In `backend`, run `npm install`, then `npm run admin:create` once to create the initial manager account, and `npm run dev` to start the API.
-4. In `frontend`, run `npm install`, then `npm run dev`.
-5. Open the Vite URL shown in the terminal. Set `VITE_API_URL` in `frontend/.env` only if the API is not at `http://localhost:5000/api`.
-6. Add Cloudinary credentials in `backend/.env` to turn on image uploads in the studio dashboard.
-
-## Event flows
-
-- Contact enquiries are stored in MongoDB and sent to the customer as a confirmation email with their submitted details and vendor shortlist.
-- Enquiry drafts and the selected vendor IDs are retained in the browser's local storage while navigating between Contact and Vendors.
-- The Kind Words section on the homepage issues email or SMS one time codes only for bookings marked `completed`. An admin can list enquiries with `GET /api/admin/events/bookings` and mark one completed with `PATCH /api/admin/events/bookings/:id/status` using `{ "status": "completed" }` and an admin bearer token.
-- Reviews appear publicly as soon as they are submitted after verification.
-- The studio dashboard at `/admin` shows all bookings and manages the brand, page copy, every site image, service cards, and vendor profiles.
-- All customer facing artwork is either an uploaded image or a CSS illustration. Upload the crown wordmark, home hero, welcome/about photos, service card photos, gallery, and partner portraits from `/admin`.
-
-SMTP is required for enquiry email and email OTP. SMS OTP requires Twilio credentials. These remain server-side in `backend/.env` and must never be put in a `VITE_` variable.
-
-## Project structure
-
-```text
-frontend/  React + Vite customer experience
-backend/   Express + MongoDB API
-```
+Do not commit `.env` files or credentials. In production, configure SMTP, Cloudinary, MongoDB, a strong JWT secret, and the deployed frontend origin.

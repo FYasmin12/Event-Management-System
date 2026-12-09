@@ -19,9 +19,14 @@ export default function ContactPage() {
   async function submit(event) {
     event.preventDefault(); setBusy(true); setStatus('')
     try {
-      const result = await apiRequest('/events/bookings', { method: 'POST', body: JSON.stringify({ ...form, selectedVendors: chosen.map((vendor) => ({id:vendor._id,name:vendor.name,category:vendor.category,note:vendor.description,location:vendor.location,price:vendor.price})) }) })
-      setStatus(result.emailSent ? 'Your note is on its way. We’ve sent a confirmation to your email and will be in touch soon.' : 'Your enquiry is saved, but the confirmation email could not be delivered. We’ll follow up with you soon.')
-      localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(selectedVendorsKey); setForm(blank)
+      let idempotencyKey = localStorage.getItem('adorn-booking-submission-id')
+      if (!idempotencyKey) {
+        idempotencyKey = crypto.randomUUID()
+        localStorage.setItem('adorn-booking-submission-id', idempotencyKey)
+      }
+      const result = await apiRequest('/events/bookings', { method: 'POST', body: JSON.stringify({ ...form, idempotencyKey, selectedVendors: chosen.map((vendor) => ({id:vendor._id,name:vendor.name,category:vendor.category,note:vendor.description,location:vendor.location,price:vendor.price,phone:vendor.phone,email:vendor.email})) }) })
+      setStatus(result.emailSent ? 'Your enquiry is saved and a receipt has been emailed. We’ll follow up soon.' : 'Your enquiry is saved, but the receipt email could not be delivered. We’ll follow up with you soon.')
+      localStorage.removeItem('adorn-booking-submission-id'); localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(selectedVendorsKey); setForm(blank)
     } catch (error) { setStatus(error.message || 'We couldn’t send that just now. Please try again in a moment.') }
     finally { setBusy(false) }
   }

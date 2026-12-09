@@ -1,10 +1,9 @@
 import mongoose from 'mongoose'
-import EventBooking from '../../../models/EventBooking.js'
 import AppError from '../../../utils/AppError.js'
 import * as service from '../services/eventService.js'
 
 export async function submitBooking(req, res, next) {
-  try { const result = await service.createBooking(req.body); return res.status(201).json({ success: true, message: result.emailSent ? 'Your enquiry and confirmation email are on their way.' : 'Your enquiry was saved, but we could not send the confirmation email.', data: result }) }
+  try { const result = await service.createBooking(req.body); return res.status(201).json({ success: true, message: result.emailSent ? 'Your enquiry receipt has been emailed.' : 'Your enquiry was saved, but we could not send the receipt email.', data: result }) }
   catch (error) { return next(error) }
 }
 export async function getReviews(_req, res, next) {
@@ -31,9 +30,8 @@ export async function updateBookingStatus(req, res, next) {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) throw new AppError('Booking not found.', 404)
     if (!['confirmed', 'completed'].includes(req.body.status)) throw new AppError('Status must be confirmed or completed.', 400)
-    const booking = await EventBooking.findByIdAndUpdate(req.params.id, { status: req.body.status }, { new: true, runValidators: true }).select('-__v -phoneNormalized').lean()
-    if (!booking) throw new AppError('Booking not found.', 404)
-    return res.status(200).json({ success: true, data: booking })
+    const result = await service.updateEventBookingStatus(req.params.id, req.body.status)
+    return res.status(200).json({ success: true, data: { ...result.booking, notification: result.notification } })
   } catch (error) { return next(error) }
 }
 export async function getSiteContent(_req, res, next) {

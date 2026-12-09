@@ -1,6 +1,7 @@
 import mongoose from 'mongoose'
 
 const eventVendorSchema = new mongoose.Schema({
+  showcaseId: { type: String, default: '', trim: true, maxlength: 80 },
   name: { type: String, required: true, trim: true, maxlength: 100 },
   category: { type: String, required: true, trim: true, maxlength: 80 },
   description: { type: String, required: true, trim: true, maxlength: 600 },

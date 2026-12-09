@@ -83,7 +83,9 @@ export async function uploadImage(req, res, next) {
       console.error("Cloudinary image upload failed", {
         name: error?.name,
         status: error?.http_code,
-        message: error?.error?.message || error?.message,
+        reason: error?.http_code === 401
+          ? "Cloudinary rejected the signature; check the API key and API secret pair."
+          : "Cloudinary rejected the upload.",
       });
       if (process.env.NODE_ENV !== "production") {
         const url = await saveLocalImage(file, req.headers["content-type"]);
