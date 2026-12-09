@@ -22,18 +22,34 @@ function ServicesMenu({ close }) {
 
 export default function SiteLayout() {
   const { content } = useEventSite()
-  const [menuOpen,setMenuOpen]=useState(false)
+  const [servicesOpen,setServicesOpen]=useState(false)
+  const [mobileOpen,setMobileOpen]=useState(false)
+  const [mobileServicesOpen,setMobileServicesOpen]=useState(false)
   const [policyLinks,setPolicyLinks]=useState([])
   const location=useLocation()
   useEffect(()=>{let active=true;apiRequest('/site-settings').then((settings)=>{if(active)setPolicyLinks(settings.footer?.policyLinks||[])}).catch(()=>{});return()=>{active=false}},[])
-  function close(){setMenuOpen(false)}
+  useEffect(()=>{setMobileOpen(false);setMobileServicesOpen(false);setServicesOpen(false)},[location.pathname])
+  useEffect(()=>{function onKeyDown(event){if(event.key==='Escape'){setMobileOpen(false);setMobileServicesOpen(false);setServicesOpen(false)}};window.addEventListener('keydown',onKeyDown);return()=>window.removeEventListener('keydown',onKeyDown)},[])
+  function close(){setServicesOpen(false);setMobileOpen(false);setMobileServicesOpen(false)}
   return <div className="adorn-site">
     <div className="adorn-ribbon"><span>✦</span> DHAKA’S LITTLE CELEBRATION STUDIO <span>✦</span> <span className="ribbon-note">MADE FOR YOUR KIND OF MAGIC</span></div>
     <header className={`adorn-header ${location.pathname === '/' ? 'home-header' : ''} ${location.pathname === '/about' ? 'about-header' : ''}`}>
       <div className={`adorn-navbar ${location.pathname === '/' ? 'home-navbar' : ''}`}>
-        <nav className="adorn-nav adorn-nav-left" aria-label="Home, about and services"><NavLink to="/" end onClick={close} className="home-nav-link" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></NavLink><NavLink to="/about" onClick={close}>About Us</NavLink><div className={`nav-services ${menuOpen?'open':''}`} onMouseEnter={()=>setMenuOpen(true)} onMouseLeave={()=>setMenuOpen(false)}><button type="button" aria-expanded={menuOpen} onClick={()=>setMenuOpen((open)=>!open)}>Services <span>⌄</span></button>{menuOpen&&<ServicesMenu close={close}/>}</div></nav>
+        <button className={`adorn-mobile-menu-toggle ${mobileOpen?'is-open':''}`} type="button" aria-label={mobileOpen?'Close navigation menu':'Open navigation menu'} aria-expanded={mobileOpen} aria-controls="adorn-mobile-menu" onClick={()=>setMobileOpen((open)=>!open)}>
+          <span></span><span></span><span></span>
+        </button>
+        <nav className="adorn-nav adorn-nav-left" aria-label="Home, about and services"><NavLink to="/" end onClick={close} className="home-nav-link" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></NavLink><NavLink to="/about" onClick={close}>About Us</NavLink><div className={`nav-services ${servicesOpen?'open':''}`} onMouseEnter={()=>setServicesOpen(true)} onMouseLeave={()=>setServicesOpen(false)}><button type="button" aria-expanded={servicesOpen} onClick={()=>setServicesOpen((open)=>!open)}>Services <span>⌄</span></button>{servicesOpen&&<ServicesMenu close={close}/>}</div></nav>
         <Wordmark/>
         <nav className="adorn-nav adorn-nav-right" aria-label="Gallery, vendors and booking"><NavLink to="/gallery" onClick={close}>Gallery</NavLink><NavLink to="/vendors" onClick={close}>Vendors</NavLink><Link to="/contact" className="booking-nav-link" onClick={close}>Booking</Link></nav>
+      </div>
+      <div className={`adorn-mobile-menu-panel ${mobileOpen?'is-open':''}`} id="adorn-mobile-menu" aria-label="Mobile navigation" aria-hidden={!mobileOpen}>
+        <NavLink to="/" end onClick={close}>Home</NavLink>
+        <NavLink to="/about" onClick={close}>About us</NavLink>
+        <button className="mobile-services-toggle" type="button" aria-expanded={mobileServicesOpen} onClick={()=>setMobileServicesOpen((open)=>!open)}>Services <span>{mobileServicesOpen?'−':'+'}</span></button>
+        {mobileServicesOpen&&<div className="mobile-services-list">{content.services.slice(0,12).map((service)=><Link key={service.id} to={`/services/${service.id}`} onClick={close}>{service.title}</Link>)}<Link to="/services" onClick={close}>All services →</Link></div>}
+        <NavLink to="/gallery" onClick={close}>Gallery</NavLink>
+        <NavLink to="/vendors" onClick={close}>Vendors</NavLink>
+        <Link to="/contact" onClick={close}>Booking</Link>
       </div>
     </header>
     <main><Outlet/></main>
