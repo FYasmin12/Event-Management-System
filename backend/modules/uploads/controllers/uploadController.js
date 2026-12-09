@@ -1,5 +1,9 @@
 
 import { Readable } from "node:stream";
+import fs from "node:fs/promises";
+import path from "node:path";
+import { randomUUID } from "node:crypto";
+import { fileURLToPath } from "node:url";
 import { v2 as cloudinary } from "cloudinary";
 
 cloudinary.config({
@@ -26,6 +30,17 @@ const formats = {
   },
 };
 
+const uploadDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../uploads");
+const cloudinaryConfigured = Boolean(process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET);
+
+async function saveLocalImage(file, contentType) {
+  const extension = contentType === "image/jpeg" ? "jpg" : contentType === "image/png" ? "png" : "webp";
+  const filename = `${Date.now()}-${randomUUID()}.${extension}`;
+  await fs.mkdir(uploadDirectory, { recursive: true });
+  await fs.writeFile(path.join(uploadDirectory, filename), file, { flag: "wx" });
+  return `/uploads/${filename}`;
+}
+
 export async function uploadImage(req, res, next) {
   try {
     const format = formats[req.headers["content-type"]];
@@ -45,30 +60,40 @@ export async function uploadImage(req, res, next) {
       });
     }
 
-    const result = await new Promise((resolve, reject) => {
-      const stream = cloudinary.uploader.upload_stream(
-        {
-          folder: "adorn-events",
-          resource_type: "image",
-        },
-        (error, uploadedImage) => {
-          if (error) {
-            reject(error);
-          } else {
-            resolve(uploadedImage);
-          }
-        }
-      );
+    if (!cloudinaryConfigured) {
+      if (process.env.NODE_ENV === "production") {
+        return res.status(503).json({ success: false, message: "Image hosting is not configured. Add Cloudinary credentials to the backend." });
+      }
+      const url = await saveLocalImage(file, req.headers["content-type"]);
+      return res.status(201).json({ success: true, data: { url } });
+    }
 
-      Readable.from([file]).pipe(stream);
-    });
-
-    return res.status(201).json({
-      success: true,
-      data: {
-        url: result.secure_url,
-      },
-    });
+    try {
+      const result = await new Promise((resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream(
+          { folder: "adorn-events", resource_type: "image" },
+          (error, uploadedImage) => error ? reject(error) : resolve(uploadedImage)
+        );
+        Readable.from([file]).pipe(stream);
+      });
+      return res.status(201).json({ success: true, data: { url: result.secure_url } });
+    } catch (error) {
+      // In local development keep uploads usable even while Cloudinary keys are
+      // being configured. Production still requires Cloudinary and fails clearly.
+      console.error("Cloudinary image upload failed", {
+        name: error?.name,
+        status: error?.http_code,
+        message: error?.error?.message || error?.message,
+      });
+      if (process.env.NODE_ENV !== "production") {
+        const url = await saveLocalImage(file, req.headers["content-type"]);
+        return res.status(201).json({ success: true, data: { url } });
+      }
+      return res.status(503).json({
+        success: false,
+        message: "Cloudinary rejected the upload. Check the cloud name, API key, API secret, and upload permissions.",
+      });
+    }
   } catch (error) {
     return next(error);
   }

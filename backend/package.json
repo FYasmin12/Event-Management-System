@@ -17,6 +17,7 @@
     "products:rename": "node scripts/renameProducts.js",
     "seed:more-catalog-2": "node scripts/seedMoreCatalog2.js",
     "seed:demo-data": "node scripts/seedDemoData.js",
+    "seed:policies": "node scripts/seedEventPolicies.js",
     "reviews:refresh-preview": "node scripts/refreshPreviewReviews.js",
     "orders:backfill-numbers": "node scripts/backfillOrderNumbers.js",
     "import:blogs": "node scripts/importBlogs.js"

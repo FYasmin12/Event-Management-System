@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Privacy Policy",
+    "slug": "privacy",
+    "order": 0,
+    "content": "# Privacy Policy\n\nAdorn Events uses the details you share to respond to enquiries and plan celebrations. Please send only information that is relevant to your event.\n\n## Information you provide\n\nThis may include your name, phone number, email address, event date, venue, budget range, guest estimate, event preferences and vendor shortlist.\n\n## How we use it\n\nWe use enquiry details to contact you, prepare event proposals and coordinate planning. We do not sell your personal information. If coordination requires a selected vendor to receive relevant details, we will explain that as part of planning.\n\n## Your choices\n\nYou can ask us to correct or remove enquiry details by contacting hello@adornevents.com. We may retain information where needed to manage an active enquiry or booking.\n\n## Contact\n\nQuestions about privacy can be sent to hello@adornevents.com or 01923764782."
+  },
+  {
+    "title": "Booking & Cancellation",
+    "slug": "booking-cancellation",
+    "order": 1,
+    "content": "# Booking & Cancellation\n\nSending an enquiry through this website starts a conversation; it does not by itself reserve a date or confirm a booking. A booking is confirmed only after we agree the event scope, date, fees and payment schedule with you in writing.\n\n## Changes to your plans\n\nPlease contact us as soon as possible if your date, venue, guest count or requested services change. We will confirm any effect on availability, scope or cost before proceeding.\n\n## Cancellation\n\nIf you need to cancel, contact us in writing. Any deposit, cancellation charge or refund will follow the terms agreed in your written proposal or booking confirmation. Third-party vendor terms may apply separately; we will share relevant terms before you confirm those services.\n\n## Contact\n\nFor booking questions, email hello@adornevents.com or call 01923764782."
+  },
+  {
+    "title": "Payments & Refunds",
+    "slug": "payments-refunds",
+    "order": 2,
+    "content": "# Payments & Refunds\n\nYour written proposal or booking confirmation will set out the agreed services, total price, payment dates and any deposit or cancellation terms. Please review those details and ask us about anything unclear before confirming.\n\n## Changes and additional services\n\nAny change that affects the price or payment schedule will be discussed with you and confirmed in writing before the additional work is arranged.\n\n## Refunds\n\nRefund eligibility and timing depend on the terms agreed for your booking and on any services already supplied or committed with your approval. Where a vendor has separate payment or cancellation terms, those terms will be shared before you confirm that vendor.\n\n## Contact\n\nFor payment questions, email hello@adornevents.com or call 01923764782."
+  },
+  {
+    "title": "Vendor Partners",
+    "slug": "vendor-partners",
+    "order": 3,
+    "content": "# Vendor Partners\n\nOur directory introduces creative professionals who may be a good fit for your celebration. Availability, pricing, deliverables and service terms can vary by vendor.\n\n## Choosing a vendor\n\nPlease review the vendor's proposal and terms before confirming a service. We will clarify whether a service is booked through Adorn Events or directly with the vendor, and who is responsible for payment and delivery.\n\n## Coordination\n\nWhen you ask us to coordinate with a selected vendor, we may share event details needed for that work. We will discuss relevant arrangements with you during planning.\n\n## Contact\n\nFor help choosing or coordinating vendors, email hello@adornevents.com or call 01923764782."
+  }
+]

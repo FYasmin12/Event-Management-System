@@ -1526,7 +1526,7 @@ body { background:#fcf8f4;color:var(--ink);font-family:var(--sans); }
 .adorn-site .contact-details { display:inline-flex;align-items:center;margin:22px 10px 0;text-align:left; }
 .adorn-site .contact-details>span { border:1px solid #e7cfc9;background:#f3e2df;color:#7b3e4a; }
 .adorn-site .contact-details p { color:#766769; }
-.adorn-site .booking-form { width:min(100%,1060px);margin:0 auto;border:1px solid #e5d2c8;border-radius:8px;padding:clamp(25px,4vw,46px);background:#fffaf4 !important;box-shadow:0 20px 55px #542b3510; }
+.adorn-site .booking-form { width:min(100%,1060px);margin:0 auto;border:1px solid #e5c9c6;border-radius:8px;padding:clamp(25px,4vw,46px);background:#f6e6e3 !important;box-shadow:0 20px 55px #542b3510; }
 .adorn-site .form-heading,.adorn-site .form-vendor-summary { border-color:#ead9d0; }
 .adorn-site .form-heading>span,.adorn-site .form-field>span,.adorn-site .form-field>span i { color:#713b46 !important; }
 .adorn-site .form-field input,.adorn-site .form-field select,.adorn-site .form-field textarea { border-color:#e4d2c9;background:#fffdfa;color:#34282a; }
@@ -1547,11 +1547,91 @@ body { background:#fcf8f4;color:var(--ink);font-family:var(--sans); }
 .adorn-site .page-scroll-progress { display:none !important; }
 
 /* Policy links and pages use the same warm, backend-managed site palette. */
-.adorn-site .adorn-policy-page { min-height:60vh;padding:70px 20px 90px;background:#fbf7f1;color:#34282a; }
-.adorn-site .adorn-policy-content { width:min(100%,900px);margin:0 auto;border:1px solid #e7d5cb;padding:clamp(25px,5vw,60px);background:#fffaf4;box-shadow:0 16px 42px #542b350d; }
+.adorn-site .adorn-policy-page { min-height:60vh;padding:70px 20px 90px;background:#542b35;color:#fffdfa; }
+.adorn-site .adorn-policy-content { width:min(100%,900px);margin:0 auto;border:1px solid #fffaf477;border-radius:14px;padding:clamp(25px,5vw,60px);background:#fffaf4c9;backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%);box-shadow:0 20px 55px #24101638,inset 0 1px #ffffff9c; }
 .adorn-site .adorn-policy-content h1 { margin:10px 0 0;color:#34282a;font-family:var(--serif);font-size:clamp(34px,5vw,52px);font-weight:400;letter-spacing:-.04em; }
 .adorn-site .adorn-policy-content h2 { color:#542b35; }
 .adorn-site .adorn-policy-content .text-ink-soft { color:#766769; }
 .adorn-site .adorn-policy-content a,.adorn-site .adorn-policy-back { color:#985463; }
 .adorn-site .adorn-policy-loading { width:min(100%,900px);margin:0 auto;padding:65px 20px;color:#75444d;text-align:center; }
 .adorn-site .footer-bottom { justify-content:center;padding-top:18px;padding-bottom:18px;text-align:center; }
+
+/* Admin sign-in follows the site's maroon and blush colors, not the old lavender theme. */
+.admin-login-screen { background:linear-gradient(135deg,#68404a 0%,#84545e 52%,#a97179 100%); }
+.admin-login-card { border-color:#fffaf488;background:#fffaf4c9;color:#34282a;backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);box-shadow:0 24px 70px #351c2440,inset 0 1px #ffffffb8; }
+.admin-login-card>.crown-mark { stroke:#985463; }
+.admin-login-card .admin-overline,.admin-login-card label { color:#713b46; }
+.admin-login-card input { border-color:#e5d2c8;background:#fffdfa;color:#34282a; }
+.admin-login-card input:focus { border-color:#985463;box-shadow:0 0 0 3px #98546322; }
+.admin-login-card input:-webkit-autofill,.admin-login-card input:-webkit-autofill:hover,.admin-login-card input:-webkit-autofill:focus { -webkit-text-fill-color:#34282a;-webkit-box-shadow:0 0 0 1000px #fffdfa inset; }
+.admin-login-card .adorn-button { background:#542b35;color:#fffdfa; }
+.admin-login-card .adorn-button:hover { background:#713b46; }
+
+/* Apply the warm palette to the Website look admin tab first. */
+.admin-shell-site { background:#f7eee8;color:#542b35; }
+.admin-shell-site .admin-rail { background:#754650;color:#fffaf4; }
+.admin-shell-site .admin-brand { color:#fffaf4; }
+.admin-shell-site .admin-brand .crown-mark { stroke:#e8c29e; }
+.admin-shell-site .admin-brand small,.admin-shell-site .admin-rail-label { color:#efd7cd; }
+.admin-shell-site .admin-tab { color:#f8e9e1; }
+.admin-shell-site .admin-tab i { color:#edc5b8; }
+.admin-shell-site .admin-tab.selected,.admin-shell-site .admin-tab:hover { background:#fffaf426;color:#fffaf4; }
+.admin-shell-site .admin-tab b { background:#d3a9a3;color:#542b35; }
+.admin-shell-site .admin-rail-bottom a,.admin-shell-site .admin-rail-bottom button { color:#f7e9e2; }
+.admin-shell-site .admin-main { background:#fbf7f1; }
+.admin-shell-site .admin-topbar { border-color:#ead8d0; }
+.admin-shell-site .admin-overline,.admin-shell-site .admin-field span { color:#80505a; }
+.admin-shell-site .admin-topbar h1,.admin-shell-site .admin-section-head h2,.admin-shell-site .editor-card h3,.admin-shell-site .service-editor-head h3 { color:#542b35; }
+.admin-shell-site .admin-person { color:#542b35; }
+.admin-shell-site .admin-person>span { background:#f1ded8;color:#754650; }
+.admin-shell-site .admin-person small { color:#8e6667; }
+.admin-shell-site .site-editor .editor-card,.admin-shell-site .site-editor .service-editor,.admin-shell-site .site-editor .hero-cards-editor,.admin-shell-site .site-editor .team-editor { border-color:#e6d1c9;background:#fffaf4; }
+.admin-shell-site .site-editor .hero-card-edit,.admin-shell-site .site-editor .team-edit-row,.admin-shell-site .site-editor .service-editor-row { border-color:#ead8d0; }
+.admin-shell-site .site-editor .admin-field span { color:#754650; }
+.admin-shell-site .site-editor .admin-field input,.admin-shell-site .site-editor .admin-field textarea,.admin-shell-site .site-editor .admin-field select { border-color:#e4d0c8;background:#fffdfa;color:#34282a; }
+.admin-shell-site .site-editor .admin-field input:focus,.admin-shell-site .site-editor .admin-field textarea:focus,.admin-shell-site .site-editor .admin-field select:focus { border-color:#985463;box-shadow:0 0 0 3px #98546320; }
+.admin-shell-site .site-editor .admin-check { color:#754650; }
+.admin-shell-site .site-editor .admin-check input { accent-color:#754650; }
+.admin-shell-site .site-editor .event-image-picker { border-color:#e5d2c9;background:#fbf7f1; }
+.admin-shell-site .site-editor .event-image-picker>div:first-child b,.admin-shell-site .site-editor .event-image-picker>div:first-child small { color:#754650; }
+.admin-shell-site .site-editor .event-upload-button,.admin-shell-site .site-editor .event-replace-button,.admin-shell-site .site-editor .gallery-add,.admin-shell-site .site-editor .admin-secondary { border-color:#d9b7ad;background:#fffaf4;color:#754650; }
+.admin-shell-site .site-editor .event-image-preview { background:#f1ded8; }
+.admin-shell-site .site-editor .event-image-preview button,.admin-shell-site .site-editor .gallery-picker-images button { background:#754650;color:#fffaf4; }
+.admin-shell-site .site-editor .adorn-button { background:#754650;color:#fffaf4; }
+.admin-shell-site .site-editor .adorn-button:hover { background:#985463; }
+.admin-shell-site .site-editor .admin-danger { color:#8c3943; }
+.admin-shell-site .admin-brand { font-size:20px; }
+.admin-shell-site .admin-brand small { font-size:9px; }
+.admin-shell-site .admin-rail-label,.admin-shell-site .admin-overline { font-size:10px; }
+.admin-shell-site .admin-tab { font-size:14px; }
+.admin-shell-site .admin-tab i { font-size:18px; }
+.admin-shell-site .admin-rail-bottom a,.admin-shell-site .admin-rail-bottom button { font-size:12px; }
+.admin-shell-site .admin-topbar h1 { font-size:38px; }
+.admin-shell-site .admin-person { font-size:13px; }
+.admin-shell-site .admin-person small { font-size:11px; }
+.admin-shell-site .admin-section-head h2 { font-size:29px; }
+.admin-shell-site .site-editor .editor-card h3,.admin-shell-site .site-editor .service-editor-head h3 { font-size:22px; }
+.admin-shell-site .site-editor .admin-field span { font-size:11px; }
+.admin-shell-site .site-editor .admin-field input,.admin-shell-site .site-editor .admin-field textarea,.admin-shell-site .site-editor .admin-field select { font-size:14px; }
+.admin-shell-site .site-editor .hero-cards-editor>p,.admin-shell-site .site-editor .gallery-editor>p { font-size:14px; }
+.admin-shell-site .site-editor .event-image-picker>div:first-child b { font-size:13px; }
+.admin-shell-site .site-editor .event-image-picker>div:first-child small { font-size:10px; }
+.admin-shell-site .site-editor .event-upload-button,.admin-shell-site .site-editor .event-replace-button,.admin-shell-site .site-editor .gallery-add,.admin-shell-site .site-editor .admin-secondary { font-size:12px; }
+.admin-shell-site .site-page-tabs { display:flex;gap:10px;overflow-x:auto;margin:20px 0 24px;border-bottom:1px solid #e6d1c9;padding:0 0 12px;scrollbar-width:thin; }
+.admin-shell-site .site-page-tabs button { flex:none;border:1px solid #e3cec6;border-radius:999px;padding:11px 17px;background:#fffaf4;color:#754650;font:600 13px var(--sans);cursor:pointer;transition:background .2s,color .2s,border-color .2s; }
+.admin-shell-site .site-page-tabs button:hover,.admin-shell-site .site-page-tabs button.selected { border-color:#754650;background:#754650;color:#fffaf4; }
+.admin-shell-site .site-page-tabs button:focus-visible { outline:3px solid #98546355;outline-offset:2px; }
+.admin-shell-site .site-editor-grid-single { grid-template-columns:minmax(0,760px); }
+.admin-shell-site .site-editor-grid-single>.editor-card { width:100%; }
+
+/* The homepage celebration tiles share the image-led look of the Services cards. */
+.adorn-site .home-service-card:has(.home-service-image) { display:block;min-height:clamp(240px,24vw,340px);padding:0;border:1px solid #fffaf46b;border-radius:14px;background:#4d2933;box-shadow:0 14px 34px #492a3018; }
+.adorn-site .home-service-card:has(.home-service-image)::after { position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(55,27,37,.88) 0%,rgba(55,27,37,.48) 28%,rgba(55,27,37,.04) 78%);content:""; }
+.adorn-site .home-service-card:has(.home-service-image) .home-service-image { opacity:1;mix-blend-mode:normal;object-fit:cover;transition:transform .35s ease; }
+.adorn-site .home-service-card:has(.home-service-image):hover .home-service-image { transform:scale(1.035); }
+.adorn-site .home-service-card:has(.home-service-image)>div { position:absolute;right:22px;bottom:22px;left:22px;z-index:2; }
+.adorn-site .home-service-card:has(.home-service-image) small { color:#f0c4cb;font-size:9px;font-weight:700;letter-spacing:.16em; }
+.adorn-site .home-service-card:has(.home-service-image) h3 { margin:8px 0 0;color:#fffaf4;font-family:var(--serif);font-size:clamp(23px,2.2vw,32px);line-height:1.08; }
+@media(max-width:560px) { .adorn-site .home-service-card:has(.home-service-image) { min-height:210px; }.adorn-site .home-service-card:has(.home-service-image)>div { right:15px;bottom:15px;left:15px; } }
+.adorn-site .gallery-page-empty { display:grid;min-height:220px;place-items:center;padding:35px 20px;background:#fbf7f1;text-align:center; }
+.adorn-site .gallery-page-empty p { color:#754650;font-family:var(--serif);font-size:clamp(19px,2.5vw,26px); }

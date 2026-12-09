@@ -6,7 +6,7 @@ export const defaultSiteContent = {
   heroText: 'Weddings, birthdays and all the beautiful in-between. We dream it up, dress it up and make it feel like you.', heroImage: image('photo-1519741497674-611481863552', 2000),
   introTitle: 'Good days don’t have to be ordinary.', introText: 'Tell us what you’re celebrating. We’ll bring the imagination, the good people and the details that make everyone say, “this feels like us.”', introImage: image('photo-1511795409834-ef04bbd61622', 1100),
   aboutTitle: 'Celebrations with a little more heart.', aboutText: 'We’re a team of joyful planners, creative stylists and detail people. We believe your best day should feel personal, look wonderful and leave you free to enjoy every minute.', aboutImage: image('photo-1523438885200-e635ba2c371e', 1200),
-  galleryImages: [image('photo-1511578314322-379afb476865', 900), image('photo-1478146896981-b80fe463b330', 900), image('photo-1511795409834-ef04bbd61622', 900), image('photo-1490750967868-88aa4486c946', 900), image('photo-1519167758481-83f550bb49b3', 900)],
+  galleryImages: [],
   heroCards: [
     { label: 'Weddings', images: ['photo-1519741497674-611481863552','photo-1511795409834-ef04bbd61622','photo-1511795409834-ef04bbd61622','photo-1519167758481-83f550bb49b3','photo-1511578314322-379afb476865'].map((id)=>image(id,700)) },
     { label: 'The details', images: ['photo-1490750967868-88aa4486c946','photo-1464366400600-7168b8af9bc3','photo-1478146896981-b80fe463b330','photo-1523438885200-e635ba2c371e','photo-1492684223066-81342ee5ff30'].map((id)=>image(id,700)) },
@@ -35,13 +35,6 @@ export const defaultSiteContent = {
     ['bespoke','Bespoke celebrations','Something entirely your own','Have an idea that doesn’t fit a box? We’re all ears.','✧','#DAD4E4','photo-1478146896981-b80fe463b330'],
   ].map(([id,title,subtitle,description,icon,color,imageId])=>({id,title,subtitle,description,icon,color,image:image(imageId,900)})),
 }
-
-export const galleryPageImages = [
-  image('photo-1519225421980-715cb0215aed', 1000), image('photo-1465495976277-4387d4b0e4a6', 1000),
-  image('photo-1519741497674-611481863552', 1000), image('photo-1464366400600-7168b8af9bc3', 1000),
-  image('photo-1511795409834-ef04bbd61622', 1000), image('photo-1519167758481-83f550bb49b3', 1000),
-  image('photo-1511578314322-379afb476865', 1000), image('photo-1492684223066-81342ee5ff30', 1000),
-]
 
 export const vendorCategories = [
   { id: 'Photography', label: 'Photographers', icon: '◉' },

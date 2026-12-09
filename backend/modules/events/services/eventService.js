@@ -29,6 +29,11 @@ export const defaultSiteContent = {
   brandName:'Adorn Events', logoImage:'', contactEmail:'hello@adornevents.com', contactPhone:'', location:'Dhaka, Bangladesh',
   heroEyebrow:'CELEBRATE THE WAY YOU FEEL', heroTitle:'Here for the big days & the little details.',
   heroText:'Weddings, birthdays and all the beautiful in-between. We dream it up, dress it up and make it feel like you.', heroImage:image('photo-1519741497674-611481863552',2000),
+  aboutHeroEyebrow:'A LITTLE ABOUT OUR STUDIO', aboutHeroTitle:'We believe in', aboutHeroHighlight:'getting together.', aboutHeroText:'The people, the place cards, the happy tears and one more song. We love all the things that make a gathering feel like yours.', aboutHeroImage:'',
+  servicesEyebrow:'A LITTLE SOMETHING FOR EVERY OCCASION', servicesTitle:'Our', servicesHighlight:'Services', servicesText:'From intimate moments to full-scale celebrations, we bring thoughtful design and trusted people together. Explore the gatherings we love to make feel like yours.', servicesHeroImage:'',
+  vendorsEyebrow:'THE PEOPLE WHO MAKE IT HAPPEN', vendorsTitle:'Our creative', vendorsHighlight:'partners.', vendorsText:'Meet the photographers, florists, caterers, decorators and makers we love working with. Browse the directory, find your favourites and save a shortlist for your celebration.', vendorsHeroImage:'',
+  galleryEyebrow:'A FEW DAYS WE STILL THINK ABOUT', galleryTitle:'Little moments,', galleryHighlight:'big memories.', galleryText:'Take a little look around: warm tables, thoughtful details and the happy moments that stay with us long after everyone heads home.', galleryHeroImage:'',
+  contactEyebrow:'THE FIRST LITTLE STEP', contactTitle:'Tell us what you’re', contactHighlight:'dreaming up.', contactText:'A few details help us understand what matters most. Share the date, the place or just the feeling you’re imagining—we’ll help you shape the rest.', contactHeroImage:'', contactNoteTitle:'There’s no such thing as too soon.', contactNoteText:'Whether you have every detail figured out or only a date and a feeling, we’d love to hear from you.', contactFormTitle:'Let’s get to know it.',
   heroCards:[
     {label:'Weddings',images:['photo-1519741497674-611481863552','photo-1511795409834-ef04bbd61622','photo-1511795409834-ef04bbd61622','photo-1519167758481-83f550bb49b3','photo-1511578314322-379afb476865'].map((id)=>image(id,700))},
     {label:'The details',images:['photo-1490750967868-88aa4486c946','photo-1464366400600-7168b8af9bc3','photo-1478146896981-b80fe463b330','photo-1523438885200-e635ba2c371e','photo-1492684223066-81342ee5ff30'].map((id)=>image(id,700))},
@@ -44,7 +49,7 @@ export const defaultSiteContent = {
     ['Mehnaz Islam','Production lead','photo-1488426862026-3ee34a7d66df'],['Rafi Ahmed','Styling assistant','photo-1507591064344-4c6ce005b128'],['Sadia Noor','Planning assistant','photo-1534751516642-a1af1ef26a56'],
     ['Sharmin Akter','Creative coordinator','photo-1517841905240-472988babdf9'],['Mahin Hossain','Logistics lead','photo-1560250097-0b93528c311a'],['Maliha Zaman','Event assistant','photo-1508214751196-bcfd4ca60f91'],
   ].map(([name,role,photoId])=>({name,role,bio:'Bringing a thoughtful eye and a calm hand to every celebration.',image:image(photoId,700)})),
-  galleryImages:['photo-1511578314322-379afb476865','photo-1478146896981-b80fe463b330','photo-1511795409834-ef04bbd61622','photo-1490750967868-88aa4486c946','photo-1519167758481-83f550bb49b3'].map((id)=>image(id,900)),
+  galleryImages:[],
 }
 
 function validImage(value) { return typeof value === 'string' && (!value || /^https:\/\//i.test(value) || value.startsWith('/uploads/')) }
@@ -139,11 +144,11 @@ export async function getEventSiteContent() {
 
 export async function updateEventSiteContent(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw new AppError('Site content must be an object.', 400)
-  const fields = ['brandName','logoImage','contactEmail','contactPhone','location','heroEyebrow','heroTitle','heroText','heroImage','heroCards','introTitle','introText','introImage','aboutTitle','aboutText','aboutImage','teamMembers','galleryImages','services']
+  const fields = ['brandName','logoImage','contactEmail','contactPhone','location','heroEyebrow','heroTitle','heroText','heroImage','heroCards','introTitle','introText','introImage','aboutTitle','aboutText','aboutImage','teamMembers','galleryImages','services','aboutHeroEyebrow','aboutHeroTitle','aboutHeroHighlight','aboutHeroText','aboutHeroImage','servicesEyebrow','servicesTitle','servicesHighlight','servicesText','servicesHeroImage','vendorsEyebrow','vendorsTitle','vendorsHighlight','vendorsText','vendorsHeroImage','galleryEyebrow','galleryTitle','galleryHighlight','galleryText','galleryHeroImage','contactEyebrow','contactTitle','contactHighlight','contactText','contactHeroImage','contactNoteTitle','contactNoteText','contactFormTitle']
   const update = {}
   for (const field of fields) if (Object.hasOwn(input, field)) update[field] = input[field]
   if (Object.hasOwn(update,'brandName') && (!update.brandName?.trim() || update.brandName.length > 80)) throw new AppError('Add a brand name up to 80 characters.',400)
-  for (const field of ['logoImage','heroImage','introImage','aboutImage']) if (Object.hasOwn(update,field) && !validImage(update[field])) throw new AppError(`${field} must be an uploaded image or HTTPS URL.`,400)
+  for (const field of ['logoImage','heroImage','introImage','aboutImage','aboutHeroImage','servicesHeroImage','vendorsHeroImage','galleryHeroImage','contactHeroImage']) if (Object.hasOwn(update,field) && !validImage(update[field])) throw new AppError(`${field} must be an uploaded image or HTTPS URL.`,400)
   if (Object.hasOwn(update,'heroCards') && (!Array.isArray(update.heroCards) || update.heroCards.length !== 5 || update.heroCards.some((card)=>!card?.label?.trim() || !Array.isArray(card.images) || card.images.length !== 5 || card.images.some((photo)=>!validImage(photo))))) throw new AppError('Add exactly five photo cards with five valid images each.',400)
   if (Object.hasOwn(update,'teamMembers') && (!Array.isArray(update.teamMembers) || update.teamMembers.length !== 12 || update.teamMembers.some((member)=>!member?.name?.trim() || !member?.role?.trim() || !validImage(member.image||'')))) throw new AppError('Add twelve team profiles with a valid image for each person.',400)
   if (Object.hasOwn(update,'services')) {

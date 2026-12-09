@@ -12,6 +12,17 @@ export function assetUrl(path) {
   return `${origin}${path}`
 }
 
+export function isUploadedImage(path) {
+  if (typeof path !== 'string') return false
+  if (path.startsWith('/uploads/')) return true
+  try {
+    const url = new URL(path)
+    return url.hostname === 'res.cloudinary.com' && url.pathname.includes('/adorn-events/')
+  } catch {
+    return false
+  }
+}
+
 export function saveAuthSession(data) {
   localStorage.setItem(AUTH_KEY, JSON.stringify(data))
   window.dispatchEvent(new Event('mmp-auth-change'))
