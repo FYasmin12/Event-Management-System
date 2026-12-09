@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { assetUrl } from '../../api.js'
+import { apiRequest, assetUrl } from '../../api.js'
 import { useEventSite } from '../../context/EventSiteProvider.jsx'
 
 export function CrownMark({ className = '' }) {
@@ -23,7 +23,9 @@ function ServicesMenu({ close }) {
 export default function SiteLayout() {
   const { content } = useEventSite()
   const [menuOpen,setMenuOpen]=useState(false)
+  const [policyLinks,setPolicyLinks]=useState([])
   const location=useLocation()
+  useEffect(()=>{let active=true;apiRequest('/site-settings').then((settings)=>{if(active)setPolicyLinks(settings.footer?.policyLinks||[])}).catch(()=>{});return()=>{active=false}},[])
   function close(){setMenuOpen(false)}
   return <div className="adorn-site">
     <div className="adorn-ribbon"><span>✦</span> DHAKA’S LITTLE CELEBRATION STUDIO <span>✦</span> <span className="ribbon-note">MADE FOR YOUR KIND OF MAGIC</span></div>
@@ -34,8 +36,7 @@ export default function SiteLayout() {
         <nav className="adorn-nav adorn-nav-right" aria-label="Gallery, vendors and booking"><NavLink to="/gallery" onClick={close}>Gallery</NavLink><NavLink to="/vendors" onClick={close}>Vendors</NavLink><Link to="/contact" className="booking-nav-link" onClick={close}>Booking</Link></nav>
       </div>
     </header>
-    {location.pathname!=='/'&&<div className="page-scroll-progress"/>}
     <main><Outlet/></main>
-    <footer className="adorn-footer"><div className="footer-main"><div className="footer-brand-column"><Wordmark dark/><p className="footer-script">Thoughtful details. Full hearts.</p><p className="footer-tagline">The best kind of day, made yours.</p></div><div className="footer-column"><span>COME ON IN</span><Link to="/services">What we do</Link><Link to="/gallery">Gallery</Link><Link to="/about">About us</Link><Link to="/vendors">Choose vendors</Link></div><div className="footer-column"><span>POLICIES</span><Link to="/p/privacy">Privacy policy</Link><Link to="/p/terms">Terms & conditions</Link><Link to="/p/refund-return">Booking & cancellation</Link><Link to="/p/delivery">Vendor policy</Link></div><div className="footer-column footer-contact-column"><span>SAY HELLO</span><address>{content.location || 'Dhaka, Bangladesh'}</address><a href={`mailto:${content.contactEmail}`}>{content.contactEmail}</a>{content.contactPhone?<a href={`tel:${content.contactPhone}`}>{content.contactPhone}</a>:<span className="footer-detail-missing">Phone number not added yet</span>}<Link to="/contact">Plan a celebration ↗</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {content.brandName}</span><span>MADE WITH A LITTLE EXTRA LOVE IN DHAKA</span><Link to="/admin">STUDIO LOGIN ↗</Link></div></footer>
+    <footer className="adorn-footer"><div className="footer-main"><div className="footer-brand-column"><Wordmark dark/><p className="footer-script">Thoughtful details. Full hearts.</p><p className="footer-tagline">The best kind of day, made yours.</p></div><div className="footer-column"><span>COME ON IN</span><Link to="/services">What we do</Link><Link to="/gallery">Gallery</Link><Link to="/about">About us</Link><Link to="/vendors">Choose vendors</Link></div><div className="footer-column"><span>POLICIES</span>{policyLinks.map((policy)=><Link key={policy.id||policy.href} to={policy.href}>{policy.label}</Link>)}</div><div className="footer-column footer-contact-column"><span>SAY HELLO</span><address>{content.location || 'Dhaka, Bangladesh'}</address><a href={`mailto:${content.contactEmail}`}>{content.contactEmail}</a><a href={`tel:${content.contactPhone || '01923764782'}`}>{content.contactPhone || '01923764782'}</a><Link to="/contact">Plan a celebration ↗</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {content.brandName}</span></div></footer>
   </div>
 }

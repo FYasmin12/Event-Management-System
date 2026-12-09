@@ -2,7 +2,6 @@ import { Link, useParams } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import AboutUsPage from './AboutUsPage.jsx'
 import ContactPage from './ContactPage.jsx'
-import PageContainer from '../components/ui/PageContainer.jsx'
 import PolicyContent from '../components/ui/PolicyContent.jsx'
 import { apiRequest } from '../api.js'
 
@@ -25,12 +24,9 @@ export default function ContentPage() {
   }, [slug, Designed])
 
   if (Designed) return <Designed />
-  if (state.loading) return <PageContainer className="py-24 text-center">Loading page…</PageContainer>
-  if (!state.policy) return <PageContainer className="py-24 text-center"><h1 className="font-serif text-3xl">That page is not here.</h1><Link to="/" className="mt-5 inline-block text-rose underline">Back home</Link></PageContainer>
+  if (state.loading) return <section className="adorn-policy-page"><p className="adorn-policy-loading">Loading policy…</p></section>
+  if (!state.policy) return <section className="adorn-policy-page"><div className="adorn-policy-content"><h1>Policy page not found</h1><Link to="/" className="adorn-policy-back">Back home</Link></div></section>
   return (
-    <PageContainer className="max-w-[810px] py-14">
-      <h1 className="font-serif text-[clamp(28px,4.5vw,40px)] font-normal">{state.policy.title}</h1>
-      <PolicyContent text={state.policy.content} />
-    </PageContainer>
+    <section className="adorn-policy-page"><article className="adorn-policy-content"><p className="eyebrow">ADORN EVENTS · POLICIES</p><h1>{state.policy.title}</h1><PolicyContent text={state.policy.content} /></article></section>
   )
 }
